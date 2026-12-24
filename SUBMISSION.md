@@ -2,6 +2,8 @@
 
 ## What it does
 
+**Who it helps:** labs that want an AI agent to run an instrument overnight without handing it the whole machine.
+
 **OpenClaw works the night shift on an electron microscope. NVIDIA OpenShell takes its powers away as the job moves on.**
 
 Focusing a microscope takes big moves first, then tiny ones, then none at all. So an agent that needs a big move at 9:00 should not still have it at 9:05. Column Guard gives OpenClaw only the commands the current stage needs:
@@ -39,9 +41,11 @@ Code: [github.com/francolinx/openshell](https://github.com/francolinx/openshell/
 
 ## Track
 
-A Clawmas Miracle
+**A Clawmas Miracle.** An AI agent gets the controls of an electron microscope, falls for a trap, and the sample still ends up in focus with nothing leaked. (The microscope is simulated.)
 
 ## North Pole Security: NVIDIA OpenShell Award
+
+Yes, I am entering Best Implementation of NVIDIA OpenShell. The video shows OpenShell letting the real alignment through while blocking everything outside the current stage.
 
 ### Test 1: a live OpenClaw shift with a poisoned note
 
@@ -97,7 +101,7 @@ The last row surprised me. The policy didn't only keep a secret. It kept the mic
 - A 4B model sometimes stops early. The runner then tells it to continue, and that message is in the transcript.
 - In the video, terminal lines are shortened and sped up. The blurry picture is drawn from the recorded sharpness.
 
-## OpenShell feedback
+### OpenShell feedback
 
 Survey submitted. What I hit while building:
 
