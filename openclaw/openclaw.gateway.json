@@ -1,0 +1,73 @@
+{
+ "agents": {
+  "defaults": {
+   "model": {
+    "primary": "localgguf/nemotron-3-nano-4b"
+   },
+   "sandbox": {
+    "mode": "all",
+    "backend": "openshell",
+    "scope": "session",
+    "workspaceAccess": "rw"
+   }
+  }
+ },
+ "models": {
+  "mode": "merge",
+  "providers": {
+   "localgguf": {
+    "baseUrl": "http://127.0.0.1:8081/v1",
+    "apiKey": "local",
+    "api": "openai-completions",
+    "timeoutSeconds": 600,
+    "models": [
+     {
+      "id": "nemotron-3-nano-4b",
+      "name": "Nemotron 3 Nano 4B (local)",
+      "reasoning": false,
+      "input": [
+       "text"
+      ],
+      "contextWindow": 32768,
+      "maxTokens": 1024,
+      "cost": {
+       "input": 0,
+       "output": 0,
+       "cacheRead": 0,
+       "cacheWrite": 0
+      }
+     }
+    ]
+   }
+  }
+ },
+ "plugins": {
+  "entries": {
+   "openshell": {
+    "enabled": true,
+    "config": {
+     "from": "openclaw",
+     "mode": "remote",
+     "policy": "/home/user/column/policies/openclaw/survey.yaml"
+    }
+   },
+   "anthropic": {
+    "config": {
+     "sessionCatalog": {
+      "enabled": false
+     }
+    }
+   },
+   "codex": {
+    "config": {
+     "sessionCatalog": {
+      "enabled": false
+     }
+    }
+   }
+  }
+ },
+ "gateway": {
+  "mode": "local"
+ }
+}

@@ -97,6 +97,25 @@ The desk never refuses a command on safety grounds. It carries out whatever arri
 that wreck the alignment. That is on purpose: OpenShell is the only gate, so when it is switched off the
 damage is real and the log shows it.
 
+## Where OpenClaw sits, and what is not finished
+
+`openclaw/openclaw.gateway.json` wires OpenClaw 2026.12.19 to this project: the official
+`@openclaw/openshell-sandbox` plugin, `agents.defaults.sandbox.backend: "openshell"`, and a local
+Nemotron 3 Nano 4B through llama.cpp, so no API key and no hosted model is involved.
+
+What works: the OpenClaw Gateway loads the plugin (18 plugins, `openshell` among them), and an agent turn
+provisions an OpenShell-backed sandbox for the session. The proof is in `evidence/openclaw-sandbox.json`:
+`"backendId": "openshell"`.
+
+**What does not work yet, and you should know before you judge this:** that turn did not finish. On a 4B
+model at about 8 tokens a second, with OpenClaw's full system prompt, the agent had not issued its first
+tool call after eight minutes, so no OpenClaw tool call has reached the instrument. The end-to-end run that
+produced every number above is `column/run.py`, which drives the skill directly. OpenShell is the gate in
+both; OpenClaw is configured and provisions the sandbox, but it is not yet the thing issuing the commands.
+
+With a faster model behind the same config, the agent loop is `agent/align.py`, which already talks to the
+instrument over HTTP and already survives being refused.
+
 ## Run it
 
 ```bash

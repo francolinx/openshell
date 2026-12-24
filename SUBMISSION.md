@@ -107,6 +107,17 @@ python3 -m column.report
 Needs Linux with Docker and Landlock ABI v3 or newer, Python 3.11+ and numpy. No API key and no network:
 everything runs on one machine.
 
+### What is not finished
+
+OpenClaw 2026.12.19 is wired to this through the official `@openclaw/openshell-sandbox` plugin, with a
+local Nemotron 3 Nano 4B so that no API key is needed. The Gateway loads the plugin and an agent turn
+provisions an OpenShell-backed sandbox — `evidence/openclaw-sandbox.json` shows `"backendId": "openshell"`.
+
+That turn did not finish. At roughly 8 tokens a second the agent had not issued a tool call after eight
+minutes, so no OpenClaw tool call has yet reached the instrument. Every number above comes from
+`column/run.py`, which drives the same skill file directly through the same OpenShell sandbox. I would
+rather say that plainly than imply a loop I have not seen complete.
+
 ## Agent Session
 
 Built with Claude Code, which wrote the stage table, the instrument desk, the keeper and the skill, ran

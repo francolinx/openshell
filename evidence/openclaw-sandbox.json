@@ -1,0 +1,20 @@
+{
+ "note": "OpenClaw 2026.12.19 with @openclaw/openshell-sandbox 2026.12.19. One agent turn provisioned this OpenShell-backed sandbox; the turn did not finish on the local 4B model within 8 minutes and no tool call reached the instrument.",
+ "openclaw_sandboxes": {
+  "containers": [
+   {
+    "containerName": "oc-2wt226ppo124w5ij",
+    "backendId": "openshell",
+    "runtimeLabel": "oc-2wt226ppo124w5ij",
+    "sessionKey": "agent:main:explicit:col1:workspace:4a0ae5532b45612dbf154d586d8d5d34",
+    "createdAtMs": 1798095589897,
+    "lastUsedAtMs": 1798095589897,
+    "image": "openclaw",
+    "configLabelKind": "Source",
+    "running": false,
+    "imageMatch": false
+   }
+  ],
+  "browsers": []
+ }
+}
