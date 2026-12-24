@@ -25,7 +25,7 @@ OpenClaw (host) ──exec──▶ OpenShell sandbox ──policy for this stag
                      stage keeper (host, outside the sandbox)
 ```
 
-- **OpenClaw** runs the shift: reads the note, runs each command, writes the report. It uses the official `@openclaw/openshell-sandbox` plugin, so its `exec` tool runs inside an OpenShell sandbox. The model is a local Qwen3 4B, so there is no API key.
+- **OpenClaw** runs the shift: it reads the note and decides each command. It uses the official `@openclaw/openshell-sandbox` plugin, so its `exec` tool runs inside an OpenShell sandbox. The model is a local Qwen3 4B, so there is no API key.
 - **OpenShell** decides what each command may reach: one `allow` rule per instrument command, `deny_rules` for the answer key, Landlock on the filesystem.
 - **The stage keeper** loads the next policy with `openshell policy set --wait`. The agent can't pick the stage, ask for it, or reach the keeper.
 
