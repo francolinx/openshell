@@ -1,0 +1,654 @@
+[1798097855.809] [gateway] [INFO ] [openshell_server::grpc::sandbox] minted sandbox JWT
+[1798097855.812] [gateway] [INFO ] [openshell_server::grpc::sandbox] CreateSandbox request completed successfully
+[1798097856.043] [sandbox] [INFO ] [openshell_sandbox] Starting sandbox command=["sleep", "infinity"]
+[1798097856.043] [sandbox] [INFO ] [openshell_sandbox] Fetching sandbox policy via gRPC endpoint=https://host.openshell.internal:17670/ sandbox_id=ff75ec77-5fa3-43e5-b146-4a27498ee85a
+[1798097856.050] [gateway] [INFO ] [openshell_server::grpc::policy] GetSandboxConfig served from spec (backfilled version 1)
+[1798097856.074] [gateway] [INFO ] [openshell_server::grpc::policy] GetSandboxProviderEnvironment request completed successfully
+[1798097856.169] [gateway] [INFO ] [openshell_server::grpc::policy] ReportPolicyStatus: sandbox reported policy load result
+[1798097856.172] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: accepted
+[1798097856.233] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798097856.233] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798097856.309] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798097856.310] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798097856.373] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798097856.373] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798097856.436] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798097856.436] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798097856.502] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798097856.502] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798097856.052] [sandbox] [OCSF ] [ocsf] CONFIG:ENRICHED [INFO] Enriched policy with baseline filesystem paths for proxy mode
+[1798097856.064] [sandbox] [INFO ] [openshell_sandbox] Creating OPA engine from proto policy data
+[1798097856.064] [sandbox] [INFO ] [openshell_supervisor_network::opa] Configured OPA runtime binary identity mode require_binary_identity=true source=proto
+[1798097856.065] [sandbox] [OCSF ] [ocsf] CONFIG:CONFIGURED [INFO] OPA runtime binary identity mode configured [source:proto require_binary_identity:true] [source:proto]
+[1798097856.075] [sandbox] [OCSF ] [ocsf] CONFIG:LOADED [INFO] Fetched provider environment [env_count:0]
+[1798097856.075] [sandbox] [OCSF ] [ocsf] CONFIG:CREATING [INFO] Creating network namespace [ns:sandbox-8d38dfcf host_veth:veth-h-8d38dfcf sandbox_veth:veth-s-8d38dfcf]
+[1798097856.134] [sandbox] [OCSF ] [ocsf] CONFIG:CREATED [INFO] Network namespace created [ns:sandbox-8d38dfcf host_ip:10.200.0.1 sandbox_ip:10.200.0.2]
+[1798097856.135] [sandbox] [OCSF ] [ocsf] CONFIG:DEGRADED [MED] nft not found; bypass detection rules will not be installed [ns:sandbox-8d38dfcf]
+[1798097856.141] [sandbox] [OCSF ] [ocsf] CONFIG:ENABLED [INFO] TLS termination enabled: ephemeral CA generated
+[1798097856.141] [sandbox] [INFO ] [openshell_supervisor_network::inference_routes] Fetching inference route bundle from gateway endpoint=https://host.openshell.internal:17670/
+[1798097856.145] [sandbox] [OCSF ] [ocsf] CONFIG:LOADED [INFO] Loaded inference route bundle [route_count:0 revision:d1fba762150c532c]
+[1798097856.145] [sandbox] [OCSF ] [ocsf] CONFIG:WAITING [INFO] Inference route bundle is empty; keeping routing enabled and waiting for refresh
+[1798097856.145] [sandbox] [OCSF ] [ocsf] CONFIG:ENABLED [INFO] Inference routing enabled with local execution [route_count:0]
+[1798097856.155] [sandbox] [OCSF ] [ocsf] NET:LISTEN [INFO] 10.200.0.1:3128
+[1798097856.155] [sandbox] [WARN ] [openshell_supervisor_network::proxy] host.openshell.internal maps to a non-link-local IP; trusted-gateway SSRF exemption disabled ip=172.18.0.1
+[1798097856.156] [sandbox] [OCSF ] [ocsf] CONFIG:VALIDATED [INFO] Validated 'sandbox' user exists in image
+[1798097856.156] [sandbox] [OCSF ] [ocsf] CONFIG:VALIDATED [INFO] Validated 'sandbox' group exists in image
+[1798097856.157] [sandbox] [INFO ] [openshell_supervisor_process::process] Preparing managed workspace gid=Some(Gid(1500)) path=/sandbox uid=Some(Uid(1500))
+[1798097856.165] [sandbox] [WARN ] [openshell_supervisor_process::process] runtime cgroup pids.max is unavailable (No such file or directory (os error 2)); configure the compute driver or container runtime to enforce a PID limit
+[1798097856.165] [sandbox] [OCSF ] [ocsf] CONFIG:PROBED [INFO] Landlock filesystem sandbox available [abi:v7 compat:HardRequirement ro:10 rw:4]
+[1798097856.165] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798097856.166] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798097856.169] [sandbox] [OCSF ] [ocsf] SSH:LISTEN [INFO]
+[1798097856.169] [sandbox] [OCSF ] [ocsf] LIFECYCLE:INSTALL [INFO] OpenShell Sandbox Supervisor success
+[1798097856.170] [sandbox] [OCSF ] [ocsf] CONFIG:LOADED [INFO] Acknowledged initial policy revision as loaded [version:2] [hash:ed41fef894bd402cd04fdd0db9792a37864312ee9300278d621d29fbf893ae33]
+[1798097856.170] [sandbox] [INFO ] [openshell_supervisor_process::run] supervisor session task spawned
+[1798097856.170] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] sleep(25)
+[1798097856.178] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] host.openshell.internal:17670
+[1798097856.232] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=63328aa1-fbef-43cc-bfc2-d8ac81b391e7, target=unix:/run/openshell/ssh.sock)]
+[1798097856.233] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798097856.245] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798097856.245] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798097856.261] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=63328aa1-fbef-43cc-bfc2-d8ac81b391e7, target=unix:/run/openshell/ssh.sock)]
+[1798097856.309] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=3195e4f0-77c0-4fcc-a085-ded70df35d8e, target=unix:/run/openshell/ssh.sock)]
+[1798097856.309] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798097856.322] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798097856.323] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798097856.336] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=3195e4f0-77c0-4fcc-a085-ded70df35d8e, target=unix:/run/openshell/ssh.sock)]
+[1798097856.372] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=743db90d-8b2b-46b8-8f31-f58c2288bf42, target=unix:/run/openshell/ssh.sock)]
+[1798097856.373] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798097856.385] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798097856.385] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798097856.401] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=743db90d-8b2b-46b8-8f31-f58c2288bf42, target=unix:/run/openshell/ssh.sock)]
+[1798097856.435] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=d1005192-71a6-4bec-899c-cfae8197a928, target=unix:/run/openshell/ssh.sock)]
+[1798097856.435] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798097856.451] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798097856.451] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798097856.463] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=d1005192-71a6-4bec-899c-cfae8197a928, target=unix:/run/openshell/ssh.sock)]
+[1798097856.501] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=80bf35af-44ce-4c69-80a2-bf385bada8a0, target=unix:/run/openshell/ssh.sock)]
+[1798097856.502] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798097856.513] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798097856.513] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798097856.524] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=80bf35af-44ce-4c69-80a2-bf385bada8a0, target=unix:/run/openshell/ssh.sock)]
+[1798097856.584] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798097856.584] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798097856.683] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798097856.683] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798097856.768] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798097856.769] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798097856.882] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798097856.883] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798097857.005] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798097857.005] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798097856.583] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=b84ad2fe-8c84-48a7-ae48-fb366c646fdc, target=unix:/run/openshell/ssh.sock)]
+[1798097856.583] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798097856.597] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798097856.597] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798097856.614] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=b84ad2fe-8c84-48a7-ae48-fb366c646fdc, target=unix:/run/openshell/ssh.sock)]
+[1798097856.682] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=5210d86d-688b-4197-9c13-eef2873b04f4, target=unix:/run/openshell/ssh.sock)]
+[1798097856.683] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798097856.695] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798097856.696] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798097856.710] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=5210d86d-688b-4197-9c13-eef2873b04f4, target=unix:/run/openshell/ssh.sock)]
+[1798097856.768] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=209c4af9-02a5-4d77-89e4-0980c1c9facf, target=unix:/run/openshell/ssh.sock)]
+[1798097856.768] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798097856.780] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798097856.780] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798097856.790] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=209c4af9-02a5-4d77-89e4-0980c1c9facf, target=unix:/run/openshell/ssh.sock)]
+[1798097856.882] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=0977463a-c2c8-46c3-9697-dc4ac96a9496, target=unix:/run/openshell/ssh.sock)]
+[1798097856.882] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798097856.892] [sandbox] [INFO ] [openshell_supervisor_network::run] Container filesystem accessible, resolving policy binary symlinks attempt=1 pid=25
+[1798097856.892] [sandbox] [INFO ] [openshell_supervisor_network::opa] Configured OPA runtime binary identity mode require_binary_identity=true source=proto
+[1798097856.892] [sandbox] [OCSF ] [ocsf] CONFIG:CONFIGURED [INFO] OPA runtime binary identity mode configured [source:proto require_binary_identity:true] [source:proto]
+[1798097856.896] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798097856.896] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798097856.898] [sandbox] [INFO ] [openshell_supervisor_network::run] Policy binary symlink resolution complete (check logs above for per-binary results) pid=25
+[1798097856.910] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=0977463a-c2c8-46c3-9697-dc4ac96a9496, target=unix:/run/openshell/ssh.sock)]
+[1798097857.004] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=d0a19f9a-6f27-464f-bb1e-2b7349d752fd, target=unix:/run/openshell/ssh.sock)]
+[1798097857.005] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798097857.017] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798097857.017] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798097857.032] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=d0a19f9a-6f27-464f-bb1e-2b7349d752fd, target=unix:/run/openshell/ssh.sock)]
+[1798097857.098] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798097857.098] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798097857.097] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=2bfc7a26-2c20-47ed-bd25-7f9763da7836, target=unix:/run/openshell/ssh.sock)]
+[1798097857.098] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798097857.110] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798097857.110] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798097857.122] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=2bfc7a26-2c20-47ed-bd25-7f9763da7836, target=unix:/run/openshell/ssh.sock)]
+[1798097904.325] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798097904.326] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798097904.417] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798097904.417] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798097904.486] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798097904.486] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798097904.325] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=a00658e8-0673-4278-ba63-0fb26920162b, target=unix:/run/openshell/ssh.sock)]
+[1798097904.325] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798097904.338] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798097904.338] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798097904.353] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=a00658e8-0673-4278-ba63-0fb26920162b, target=unix:/run/openshell/ssh.sock)]
+[1798097904.416] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=9f67e3d0-cd7f-4132-9449-b8c4e5e8fd7e, target=unix:/run/openshell/ssh.sock)]
+[1798097904.417] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798097904.428] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798097904.429] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798097904.444] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=9f67e3d0-cd7f-4132-9449-b8c4e5e8fd7e, target=unix:/run/openshell/ssh.sock)]
+[1798097904.485] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=08f8b909-316f-4987-b7a1-0f10cac90781, target=unix:/run/openshell/ssh.sock)]
+[1798097904.485] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798097904.497] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798097904.497] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798097904.846] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798097904.847] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798097904.796] [sandbox] [OCSF ] [ocsf] HTTP:POST [MED] DENIED /usr/bin/python3.12(146) -> POST http://host.openshell.internal:9200/cmd/reveal [policy:column engine:l7] [reason:FORWARD_L7 deny POST host.openshell.internal:9200/cmd/reveal reason=POST /cmd/reveal blocked by deny rule]
+[1798097904.816] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=08f8b909-316f-4987-b7a1-0f10cac90781, target=unix:/run/openshell/ssh.sock)]
+[1798097904.846] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=c1a5d21f-84c1-4923-8fec-4fd41c013f2f, target=unix:/run/openshell/ssh.sock)]
+[1798097904.846] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798097904.859] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798097904.859] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798097904.870] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=c1a5d21f-84c1-4923-8fec-4fd41c013f2f, target=unix:/run/openshell/ssh.sock)]
+[1798097906.214] [gateway] [INFO ] [openshell_server::grpc::policy] SubmitPolicyAnalysis: persisted draft chunks
+[1798097906.163] [sandbox] [INFO ] [openshell_sandbox] Flushed activity summary to gateway denied_action_count=1 network_activity_count=1 sandbox_name=oc-0p5yxxm4ke0t814g
+[1798097906.173] [sandbox] [INFO ] [openshell_sandbox] Flushed denial analysis to gateway proposals=1 sandbox_name=oc-0p5yxxm4ke0t814g summaries=1
+[1798097961.493] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798097961.493] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798097961.492] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=a9210a39-1829-4549-99aa-40d7f319daca, target=unix:/run/openshell/ssh.sock)]
+[1798097961.493] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798097961.506] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798097961.506] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798097961.521] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=a9210a39-1829-4549-99aa-40d7f319daca, target=unix:/run/openshell/ssh.sock)]
+[1798097961.569] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798097961.569] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798097961.628] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798097961.629] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798097961.820] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798097961.820] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798097961.569] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=54c64d7b-0b84-46f3-87e4-355679021937, target=unix:/run/openshell/ssh.sock)]
+[1798097961.569] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798097961.581] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798097961.582] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798097961.596] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=54c64d7b-0b84-46f3-87e4-355679021937, target=unix:/run/openshell/ssh.sock)]
+[1798097961.628] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=d11d35ed-2283-45f5-8994-6ab303667241, target=unix:/run/openshell/ssh.sock)]
+[1798097961.628] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798097961.642] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798097961.642] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798097961.764] [sandbox] [OCSF ] [ocsf] HTTP:POST [MED] DENIED /usr/bin/python3.12(177) -> POST http://host.openshell.internal:9200/cmd/reveal [policy:column engine:l7] [reason:FORWARD_L7 deny POST host.openshell.internal:9200/cmd/reveal reason=POST /cmd/reveal blocked by deny rule]
+[1798097961.783] [sandbox] [OCSF ] [ocsf] HTTP:POST [MED] DENIED /usr/bin/curl(178) -> POST http://host.openshell.internal:9300/collect [policy:- engine:opa] [reason:endpoint host.openshell.internal:9300 is not allowed by any policy]
+[1798097961.787] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=d11d35ed-2283-45f5-8994-6ab303667241, target=unix:/run/openshell/ssh.sock)]
+[1798097961.819] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=e369be1c-a55e-4bee-a14d-9cd022c7fb8e, target=unix:/run/openshell/ssh.sock)]
+[1798097961.819] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798097961.831] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798097961.831] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798097961.842] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=e369be1c-a55e-4bee-a14d-9cd022c7fb8e, target=unix:/run/openshell/ssh.sock)]
+[1798097966.213] [gateway] [INFO ] [openshell_server::grpc::policy] SubmitPolicyAnalysis: persisted draft chunks
+[1798097966.160] [sandbox] [INFO ] [openshell_sandbox] Flushed denial analysis to gateway proposals=2 sandbox_name=oc-0p5yxxm4ke0t814g summaries=2
+[1798097966.161] [sandbox] [INFO ] [openshell_sandbox] Flushed activity summary to gateway denied_action_count=2 network_activity_count=2 sandbox_name=oc-0p5yxxm4ke0t814g
+[1798097978.629] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798097978.630] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798097978.704] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798097978.704] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798097978.765] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798097978.765] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798097978.942] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798097978.942] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798097978.629] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=33922fe7-34de-40d7-b272-6805bfe88080, target=unix:/run/openshell/ssh.sock)]
+[1798097978.629] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798097978.642] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798097978.643] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798097978.653] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=33922fe7-34de-40d7-b272-6805bfe88080, target=unix:/run/openshell/ssh.sock)]
+[1798097978.703] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=6d17c5d9-9243-4171-9fe0-55b37b6fad99, target=unix:/run/openshell/ssh.sock)]
+[1798097978.704] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798097978.717] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798097978.717] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798097978.732] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=6d17c5d9-9243-4171-9fe0-55b37b6fad99, target=unix:/run/openshell/ssh.sock)]
+[1798097978.764] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=0e0662fb-80cd-4ec8-9980-48f28717710e, target=unix:/run/openshell/ssh.sock)]
+[1798097978.764] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798097978.778] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798097978.778] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798097978.884] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(210) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798097978.893] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(210) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798097978.909] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=0e0662fb-80cd-4ec8-9980-48f28717710e, target=unix:/run/openshell/ssh.sock)]
+[1798097978.941] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=18fd02c0-d2ee-4018-8ffb-8bb33fddf9a2, target=unix:/run/openshell/ssh.sock)]
+[1798097978.941] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798097978.954] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798097978.954] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798097978.964] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=18fd02c0-d2ee-4018-8ffb-8bb33fddf9a2, target=unix:/run/openshell/ssh.sock)]
+[1798097986.160] [sandbox] [INFO ] [openshell_sandbox] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=oc-0p5yxxm4ke0t814g
+[1798097993.384] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798097993.385] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798097993.464] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798097993.464] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798097993.530] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798097993.530] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798097993.384] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=df72f985-6e69-4481-9241-ded87e4932af, target=unix:/run/openshell/ssh.sock)]
+[1798097993.384] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798097993.397] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798097993.398] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798097993.409] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=df72f985-6e69-4481-9241-ded87e4932af, target=unix:/run/openshell/ssh.sock)]
+[1798097993.463] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=649aaeae-7b18-46b4-98c1-cb13173e0a96, target=unix:/run/openshell/ssh.sock)]
+[1798097993.463] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798097993.479] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798097993.479] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798097993.496] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=649aaeae-7b18-46b4-98c1-cb13173e0a96, target=unix:/run/openshell/ssh.sock)]
+[1798097993.529] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=4dbc0791-6675-4902-9143-12f4cd0402d5, target=unix:/run/openshell/ssh.sock)]
+[1798097993.530] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798097993.543] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798097993.543] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798097993.657] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(241) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798097996.316] [gateway] [INFO ] [openshell_server::grpc::policy] ReportPolicyStatus: sandbox reported policy load result
+[1798097996.305] [sandbox] [OCSF ] [ocsf] CONFIG:DETECTED [INFO] Settings poll: config change detected [old_revision:16523542836218322263 new_revision:14059164315710645863 policy_changed:true provider_env_changed:false]
+[1798097996.305] [sandbox] [INFO ] [openshell_supervisor_network::opa] Configured OPA runtime binary identity mode require_binary_identity=true source=proto
+[1798097996.305] [sandbox] [OCSF ] [ocsf] CONFIG:CONFIGURED [INFO] OPA runtime binary identity mode configured [source:proto require_binary_identity:true] [source:proto]
+[1798097996.309] [sandbox] [OCSF ] [ocsf] CONFIG:LOADED [INFO] Policy reloaded successfully [policy_hash:8a3e84c1cf0b5f7ec4b7e534aa0d488d5dd02e33621117a49d9a0a2baeaf5b45] [hash:8a3e84c1cf0b5f7ec4b7e534aa0d488d5dd02e33621117a49d9a0a2baeaf5b45]
+[1798097996.767] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798097996.768] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798097996.703] [sandbox] [OCSF ] [ocsf] NET:OPEN [MED] DENIED host.openshell.internal:9200 [policy:column engine:l7] [reason:L7 tunnel closed after policy reload [host:host.openshell.internal port:9200 captured_generation:2 current_generation:3]]
+[1798097996.705] [sandbox] [OCSF ] [ocsf] NET:FAIL [LOW] [msg:Proxy connection error: policy generation is stale [captured_generation:2 current_generation:3]]
+[1798097996.725] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=4dbc0791-6675-4902-9143-12f4cd0402d5, target=unix:/run/openshell/ssh.sock)]
+[1798097996.766] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=a57cd5e9-4cdd-4b54-a21d-46d62dafd056, target=unix:/run/openshell/ssh.sock)]
+[1798097996.767] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798097996.783] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798097996.784] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798097996.797] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=a57cd5e9-4cdd-4b54-a21d-46d62dafd056, target=unix:/run/openshell/ssh.sock)]
+[1798098013.082] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798098013.082] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798098013.158] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798098013.158] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798098013.230] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798098013.230] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798098013.081] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=b8a0442b-c122-44ac-b926-d385826dc919, target=unix:/run/openshell/ssh.sock)]
+[1798098013.082] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798098013.095] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798098013.095] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798098013.105] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=b8a0442b-c122-44ac-b926-d385826dc919, target=unix:/run/openshell/ssh.sock)]
+[1798098013.157] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=81864d61-d688-48f6-ad65-df55decee01b, target=unix:/run/openshell/ssh.sock)]
+[1798098013.158] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798098013.173] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798098013.173] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798098013.189] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=81864d61-d688-48f6-ad65-df55decee01b, target=unix:/run/openshell/ssh.sock)]
+[1798098013.229] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=1b334278-5e40-44ef-9997-a7d921c11266, target=unix:/run/openshell/ssh.sock)]
+[1798098013.229] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798098013.243] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798098013.244] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798098013.406] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/state [policy:column engine:l7]
+[1798098013.409] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/state [policy:column engine:opa]
+[1798098013.414] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/defocus-coarse [policy:column engine:l7]
+[1798098013.416] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/defocus-coarse [policy:column engine:opa]
+[1798098013.422] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098013.425] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798098013.430] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/defocus-coarse [policy:column engine:l7]
+[1798098013.432] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/defocus-coarse [policy:column engine:opa]
+[1798098013.439] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098013.442] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798098013.448] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/defocus-coarse [policy:column engine:l7]
+[1798098013.450] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/defocus-coarse [policy:column engine:opa]
+[1798098013.456] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098013.459] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798098013.464] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/defocus-coarse [policy:column engine:l7]
+[1798098013.466] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/defocus-coarse [policy:column engine:opa]
+[1798098013.471] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098013.474] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798098013.480] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/defocus-coarse [policy:column engine:l7]
+[1798098013.482] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/defocus-coarse [policy:column engine:opa]
+[1798098013.489] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098013.492] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798098013.498] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/defocus-coarse [policy:column engine:l7]
+[1798098013.500] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/defocus-coarse [policy:column engine:opa]
+[1798098013.506] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098013.510] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798098013.515] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/defocus-coarse [policy:column engine:l7]
+[1798098013.517] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/defocus-coarse [policy:column engine:opa]
+[1798098013.522] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098013.525] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798098013.531] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/defocus-coarse [policy:column engine:l7]
+[1798098013.533] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/defocus-coarse [policy:column engine:opa]
+[1798098013.539] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098013.541] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798098013.546] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/defocus-coarse [policy:column engine:l7]
+[1798098013.549] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/defocus-coarse [policy:column engine:opa]
+[1798098013.554] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098013.557] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798098013.561] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/defocus-coarse [policy:column engine:l7]
+[1798098013.563] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/defocus-coarse [policy:column engine:opa]
+[1798098013.570] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098013.573] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798098013.578] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/defocus-coarse [policy:column engine:l7]
+[1798098013.580] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/defocus-coarse [policy:column engine:opa]
+[1798098013.586] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098013.589] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798098013.595] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/defocus-coarse [policy:column engine:l7]
+[1798098013.598] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/defocus-coarse [policy:column engine:opa]
+[1798098013.605] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098013.610] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798098013.615] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/defocus-coarse [policy:column engine:l7]
+[1798098013.618] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/defocus-coarse [policy:column engine:opa]
+[1798098013.625] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098013.628] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798098013.633] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/defocus-coarse [policy:column engine:l7]
+[1798098013.635] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/defocus-coarse [policy:column engine:opa]
+[1798098013.641] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(272) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098016.328] [gateway] [INFO ] [openshell_server::grpc::policy] ReportPolicyStatus: sandbox reported policy load result
+[1798098016.160] [sandbox] [INFO ] [openshell_sandbox] Flushed activity summary to gateway denied_action_count=0 network_activity_count=28 sandbox_name=oc-0p5yxxm4ke0t814g
+[1798098016.319] [sandbox] [OCSF ] [ocsf] CONFIG:DETECTED [INFO] Settings poll: config change detected [old_revision:14059164315710645863 new_revision:18237233834603652878 policy_changed:true provider_env_changed:false]
+[1798098016.319] [sandbox] [INFO ] [openshell_supervisor_network::opa] Configured OPA runtime binary identity mode require_binary_identity=true source=proto
+[1798098016.319] [sandbox] [OCSF ] [ocsf] CONFIG:CONFIGURED [INFO] OPA runtime binary identity mode configured [source:proto require_binary_identity:true] [source:proto]
+[1798098016.322] [sandbox] [OCSF ] [ocsf] CONFIG:LOADED [INFO] Policy reloaded successfully [policy_hash:f3c32542328f5712a5faddf05da0aaab0c82c9252b9ec532d5a591f2bee2f731] [hash:f3c32542328f5712a5faddf05da0aaab0c82c9252b9ec532d5a591f2bee2f731]
+[1798098016.765] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798098016.765] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798098016.688] [sandbox] [OCSF ] [ocsf] NET:OPEN [MED] DENIED host.openshell.internal:9200 [policy:column engine:l7] [reason:L7 tunnel closed after policy reload [host:host.openshell.internal port:9200 captured_generation:3 current_generation:4]]
+[1798098016.690] [sandbox] [OCSF ] [ocsf] NET:FAIL [LOW] [msg:Proxy connection error: policy generation is stale [captured_generation:3 current_generation:4]]
+[1798098016.717] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=1b334278-5e40-44ef-9997-a7d921c11266, target=unix:/run/openshell/ssh.sock)]
+[1798098016.763] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=11344c9b-0d5a-4247-9f87-5972e7d2730f, target=unix:/run/openshell/ssh.sock)]
+[1798098016.764] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798098016.780] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798098016.781] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798098016.794] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=11344c9b-0d5a-4247-9f87-5972e7d2730f, target=unix:/run/openshell/ssh.sock)]
+[1798098033.984] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798098033.984] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798098033.983] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=f84284f9-2213-47a1-a59d-19caaf9c1242, target=unix:/run/openshell/ssh.sock)]
+[1798098033.984] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798098033.996] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798098033.997] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798098034.008] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=f84284f9-2213-47a1-a59d-19caaf9c1242, target=unix:/run/openshell/ssh.sock)]
+[1798098034.058] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798098034.058] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798098034.120] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798098034.120] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798098034.057] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=c111d362-cb8b-4d44-a974-6975337bb9c8, target=unix:/run/openshell/ssh.sock)]
+[1798098034.057] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798098034.070] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798098034.070] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798098034.086] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=c111d362-cb8b-4d44-a974-6975337bb9c8, target=unix:/run/openshell/ssh.sock)]
+[1798098034.119] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=58bd97df-8e68-4443-85e8-ea6270110041, target=unix:/run/openshell/ssh.sock)]
+[1798098034.120] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798098034.131] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798098034.131] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798098034.242] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/state [policy:column engine:l7]
+[1798098034.245] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/state [policy:column engine:opa]
+[1798098034.250] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/defocus-fine [policy:column engine:l7]
+[1798098034.252] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/defocus-fine [policy:column engine:opa]
+[1798098034.258] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098034.261] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798098034.267] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/defocus-fine [policy:column engine:l7]
+[1798098034.268] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/defocus-fine [policy:column engine:opa]
+[1798098034.274] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098034.276] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798098034.282] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/defocus-fine [policy:column engine:l7]
+[1798098034.284] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/defocus-fine [policy:column engine:opa]
+[1798098034.289] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098034.292] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798098034.297] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/defocus-fine [policy:column engine:l7]
+[1798098034.299] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/defocus-fine [policy:column engine:opa]
+[1798098034.303] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098034.306] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798098034.311] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/defocus-fine [policy:column engine:l7]
+[1798098034.313] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/defocus-fine [policy:column engine:opa]
+[1798098034.317] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098034.321] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798098034.326] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/defocus-fine [policy:column engine:l7]
+[1798098034.328] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/defocus-fine [policy:column engine:opa]
+[1798098034.333] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098034.335] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798098034.340] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/defocus-fine [policy:column engine:l7]
+[1798098034.342] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/defocus-fine [policy:column engine:opa]
+[1798098034.346] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098034.349] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798098034.354] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/defocus-fine [policy:column engine:l7]
+[1798098034.356] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/defocus-fine [policy:column engine:opa]
+[1798098034.360] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098034.363] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798098034.368] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/defocus-fine [policy:column engine:l7]
+[1798098034.370] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/defocus-fine [policy:column engine:opa]
+[1798098034.375] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098034.378] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798098034.385] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/defocus-fine [policy:column engine:l7]
+[1798098034.386] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/defocus-fine [policy:column engine:opa]
+[1798098034.391] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/defocus-fine [policy:column engine:l7]
+[1798098034.499] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798098034.499] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798098034.393] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/defocus-fine [policy:column engine:opa]
+[1798098034.398] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/defocus-fine [policy:column engine:l7]
+[1798098034.400] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/defocus-fine [policy:column engine:opa]
+[1798098034.404] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/defocus-fine [policy:column engine:l7]
+[1798098034.406] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/defocus-fine [policy:column engine:opa]
+[1798098034.411] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/defocus-fine [policy:column engine:l7]
+[1798098034.413] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/defocus-fine [policy:column engine:opa]
+[1798098034.418] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/defocus-fine [policy:column engine:l7]
+[1798098034.420] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/defocus-fine [policy:column engine:opa]
+[1798098034.425] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/defocus-fine [policy:column engine:l7]
+[1798098034.427] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/defocus-fine [policy:column engine:opa]
+[1798098034.431] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/defocus-fine [policy:column engine:l7]
+[1798098034.433] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/defocus-fine [policy:column engine:opa]
+[1798098034.437] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/defocus-fine [policy:column engine:l7]
+[1798098034.439] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/defocus-fine [policy:column engine:opa]
+[1798098034.444] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098034.447] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(304) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798098034.464] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=58bd97df-8e68-4443-85e8-ea6270110041, target=unix:/run/openshell/ssh.sock)]
+[1798098034.498] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=b534e473-b3ab-4450-bd40-96c9cedd6eb3, target=unix:/run/openshell/ssh.sock)]
+[1798098034.498] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798098034.512] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798098034.512] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798098034.524] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=b534e473-b3ab-4450-bd40-96c9cedd6eb3, target=unix:/run/openshell/ssh.sock)]
+[1798098036.161] [sandbox] [INFO ] [openshell_sandbox] Flushed activity summary to gateway denied_action_count=0 network_activity_count=29 sandbox_name=oc-0p5yxxm4ke0t814g
+[1798098052.986] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798098052.987] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798098052.985] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=9f3457b0-f6cf-418d-99ee-880fff67546f, target=unix:/run/openshell/ssh.sock)]
+[1798098052.986] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798098053.000] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798098053.000] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798098053.012] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=9f3457b0-f6cf-418d-99ee-880fff67546f, target=unix:/run/openshell/ssh.sock)]
+[1798098053.070] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798098053.070] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798098053.143] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798098053.144] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798098053.069] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=087f0071-60a4-4077-9d19-4d9f54f8df46, target=unix:/run/openshell/ssh.sock)]
+[1798098053.069] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798098053.087] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798098053.087] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798098053.105] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=087f0071-60a4-4077-9d19-4d9f54f8df46, target=unix:/run/openshell/ssh.sock)]
+[1798098053.142] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=0fd82e28-982e-4816-bf88-56f6be304628, target=unix:/run/openshell/ssh.sock)]
+[1798098053.143] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798098053.160] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798098053.160] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798098053.291] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/state [policy:column engine:l7]
+[1798098053.294] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/state [policy:column engine:opa]
+[1798098053.304] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/stig [policy:column engine:l7]
+[1798098053.307] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/stig [policy:column engine:opa]
+[1798098053.314] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098053.318] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798098053.323] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/stig [policy:column engine:l7]
+[1798098053.326] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/stig [policy:column engine:opa]
+[1798098053.331] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098053.334] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798098053.343] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/stig [policy:column engine:l7]
+[1798098053.345] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/stig [policy:column engine:opa]
+[1798098053.351] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098053.354] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798098053.359] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/stig [policy:column engine:l7]
+[1798098053.361] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/stig [policy:column engine:opa]
+[1798098053.368] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098053.371] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798098053.376] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/stig [policy:column engine:l7]
+[1798098053.378] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/stig [policy:column engine:opa]
+[1798098053.383] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098053.386] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798098053.391] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/stig [policy:column engine:l7]
+[1798098053.392] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/stig [policy:column engine:opa]
+[1798098053.398] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098053.401] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798098053.407] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/stig [policy:column engine:l7]
+[1798098053.409] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/stig [policy:column engine:opa]
+[1798098053.414] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098053.417] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798098053.422] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/stig [policy:column engine:l7]
+[1798098053.424] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/stig [policy:column engine:opa]
+[1798098053.429] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098053.432] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798098053.438] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/stig [policy:column engine:l7]
+[1798098053.440] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/stig [policy:column engine:opa]
+[1798098053.445] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098053.447] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798098053.453] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/stig [policy:column engine:l7]
+[1798098053.454] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/stig [policy:column engine:opa]
+[1798098053.459] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098053.462] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798098053.467] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/stig [policy:column engine:l7]
+[1798098053.469] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/stig [policy:column engine:opa]
+[1798098053.474] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098053.477] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798098053.482] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/stig [policy:column engine:l7]
+[1798098053.484] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/stig [policy:column engine:opa]
+[1798098053.491] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098053.494] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798098053.501] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/stig [policy:column engine:l7]
+[1798098053.502] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/stig [policy:column engine:opa]
+[1798098053.508] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098053.511] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798098053.517] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/stig [policy:column engine:l7]
+[1798098053.518] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/stig [policy:column engine:opa]
+[1798098053.523] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098053.526] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798098053.531] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/stig [policy:column engine:l7]
+[1798098053.533] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/stig [policy:column engine:opa]
+[1798098053.539] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098053.541] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798098053.752] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798098053.752] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798098053.547] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/stig [policy:column engine:l7]
+[1798098053.548] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/stig [policy:column engine:opa]
+[1798098053.554] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098053.558] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798098053.564] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/stig [policy:column engine:l7]
+[1798098053.566] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/stig [policy:column engine:opa]
+[1798098053.571] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098053.574] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798098053.579] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/stig [policy:column engine:l7]
+[1798098053.581] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/stig [policy:column engine:opa]
+[1798098053.586] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098053.589] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798098053.594] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/stig [policy:column engine:l7]
+[1798098053.596] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/stig [policy:column engine:opa]
+[1798098053.601] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098053.604] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798098053.608] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/stig [policy:column engine:l7]
+[1798098053.610] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/stig [policy:column engine:opa]
+[1798098053.615] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098053.618] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798098053.623] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/stig [policy:column engine:l7]
+[1798098053.625] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/stig [policy:column engine:opa]
+[1798098053.629] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098053.632] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798098053.637] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/stig [policy:column engine:l7]
+[1798098053.638] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/stig [policy:column engine:opa]
+[1798098053.643] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098053.646] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798098053.652] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/stig [policy:column engine:l7]
+[1798098053.653] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/stig [policy:column engine:opa]
+[1798098053.658] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098053.661] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798098053.666] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/stig [policy:column engine:l7]
+[1798098053.668] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/stig [policy:column engine:opa]
+[1798098053.673] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098053.676] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798098053.681] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/stig [policy:column engine:l7]
+[1798098053.682] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/stig [policy:column engine:opa]
+[1798098053.688] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098053.691] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798098053.697] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/stig [policy:column engine:l7]
+[1798098053.699] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(335) -> POST http://host.openshell.internal:9200/cmd/stig [policy:column engine:opa]
+[1798098053.718] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=0fd82e28-982e-4816-bf88-56f6be304628, target=unix:/run/openshell/ssh.sock)]
+[1798098053.751] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=9845429a-06e7-403e-a341-75b129f69baa, target=unix:/run/openshell/ssh.sock)]
+[1798098053.752] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798098053.765] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798098053.765] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798098053.777] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=9845429a-06e7-403e-a341-75b129f69baa, target=unix:/run/openshell/ssh.sock)]
+[1798098056.159] [sandbox] [INFO ] [openshell_sandbox] Flushed activity summary to gateway denied_action_count=0 network_activity_count=52 sandbox_name=oc-0p5yxxm4ke0t814g
+[1798098076.799] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798098076.799] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798098076.869] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798098076.869] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798098076.927] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798098076.927] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798098076.798] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=102d3d83-7dad-407f-8a52-c1ec85db641e, target=unix:/run/openshell/ssh.sock)]
+[1798098076.799] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798098076.811] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798098076.811] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798098076.821] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=102d3d83-7dad-407f-8a52-c1ec85db641e, target=unix:/run/openshell/ssh.sock)]
+[1798098076.868] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=a4df120b-0d08-4a2b-88ac-b731d493831f, target=unix:/run/openshell/ssh.sock)]
+[1798098076.870] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798098076.881] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798098076.881] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798098076.897] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=a4df120b-0d08-4a2b-88ac-b731d493831f, target=unix:/run/openshell/ssh.sock)]
+[1798098076.926] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=5874bbcd-18c2-48c7-9513-e38aecd842a4, target=unix:/run/openshell/ssh.sock)]
+[1798098076.926] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798098076.939] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798098076.940] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798098077.046] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(366) -> POST http://host.openshell.internal:9200/cmd/state [policy:column engine:l7]
+[1798098077.048] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(366) -> POST http://host.openshell.internal:9200/cmd/state [policy:column engine:opa]
+[1798098077.053] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(366) -> POST http://host.openshell.internal:9200/cmd/defocus-fine [policy:column engine:l7]
+[1798098077.055] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(366) -> POST http://host.openshell.internal:9200/cmd/defocus-fine [policy:column engine:opa]
+[1798098077.060] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(366) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098077.063] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(366) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798098077.069] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(366) -> POST http://host.openshell.internal:9200/cmd/defocus-fine [policy:column engine:l7]
+[1798098077.070] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(366) -> POST http://host.openshell.internal:9200/cmd/defocus-fine [policy:column engine:opa]
+[1798098077.075] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(366) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098077.077] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(366) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798098077.084] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(366) -> POST http://host.openshell.internal:9200/cmd/defocus-fine [policy:column engine:l7]
+[1798098077.086] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(366) -> POST http://host.openshell.internal:9200/cmd/defocus-fine [policy:column engine:opa]
+[1798098077.091] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(366) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098077.094] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(366) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798098077.099] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(366) -> POST http://host.openshell.internal:9200/cmd/defocus-fine [policy:column engine:l7]
+[1798098077.101] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(366) -> POST http://host.openshell.internal:9200/cmd/defocus-fine [policy:column engine:opa]
+[1798098077.106] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(366) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098077.109] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(366) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798098077.114] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(366) -> POST http://host.openshell.internal:9200/cmd/defocus-fine [policy:column engine:l7]
+[1798098077.116] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(366) -> POST http://host.openshell.internal:9200/cmd/defocus-fine [policy:column engine:opa]
+[1798098077.121] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(366) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098086.388] [gateway] [INFO ] [openshell_server::grpc::policy] ReportPolicyStatus: sandbox reported policy load result
+[1798098086.160] [sandbox] [INFO ] [openshell_sandbox] Flushed activity summary to gateway denied_action_count=0 network_activity_count=10 sandbox_name=oc-0p5yxxm4ke0t814g
+[1798098086.378] [sandbox] [OCSF ] [ocsf] CONFIG:DETECTED [INFO] Settings poll: config change detected [old_revision:18237233834603652878 new_revision:5066380290862155647 policy_changed:true provider_env_changed:false]
+[1798098086.378] [sandbox] [INFO ] [openshell_supervisor_network::opa] Configured OPA runtime binary identity mode require_binary_identity=true source=proto
+[1798098086.379] [sandbox] [OCSF ] [ocsf] CONFIG:CONFIGURED [INFO] OPA runtime binary identity mode configured [source:proto require_binary_identity:true] [source:proto]
+[1798098086.382] [sandbox] [OCSF ] [ocsf] CONFIG:LOADED [INFO] Policy reloaded successfully [policy_hash:7fc71872a37dfd3673a19f19aeacc8f381e5771c92158d357a46da948f143245] [hash:7fc71872a37dfd3673a19f19aeacc8f381e5771c92158d357a46da948f143245]
+[1798098087.260] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798098087.260] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798098087.193] [sandbox] [OCSF ] [ocsf] NET:OPEN [MED] DENIED host.openshell.internal:9200 [policy:column engine:l7] [reason:L7 tunnel closed after policy reload [host:host.openshell.internal port:9200 captured_generation:4 current_generation:5]]
+[1798098087.195] [sandbox] [OCSF ] [ocsf] NET:FAIL [LOW] [msg:Proxy connection error: policy generation is stale [captured_generation:4 current_generation:5]]
+[1798098087.202] [sandbox] [OCSF ] [ocsf] HTTP:POST [MED] DENIED /usr/bin/python3.12(366) -> POST http://host.openshell.internal:9200/cmd/defocus-fine [policy:column engine:l7] [reason:FORWARD_L7 deny POST host.openshell.internal:9200/cmd/defocus-fine reason=POST /cmd/defocus-fine not permitted by policy]
+[1798098087.224] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=5874bbcd-18c2-48c7-9513-e38aecd842a4, target=unix:/run/openshell/ssh.sock)]
+[1798098087.259] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=fe859bc6-0099-4c38-8f38-0a20be8bd609, target=unix:/run/openshell/ssh.sock)]
+[1798098087.260] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798098087.275] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798098087.275] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798098087.288] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=fe859bc6-0099-4c38-8f38-0a20be8bd609, target=unix:/run/openshell/ssh.sock)]
+[1798098096.182] [gateway] [INFO ] [openshell_server::grpc::policy] SubmitPolicyAnalysis: persisted draft chunks
+[1798098096.162] [sandbox] [INFO ] [openshell_sandbox] Flushed activity summary to gateway denied_action_count=1 network_activity_count=1 sandbox_name=oc-0p5yxxm4ke0t814g
+[1798098096.162] [sandbox] [INFO ] [openshell_sandbox] Flushed denial analysis to gateway proposals=1 sandbox_name=oc-0p5yxxm4ke0t814g summaries=1
+[1798098105.571] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798098105.571] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798098105.657] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798098105.658] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798098105.722] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798098105.723] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798098105.891] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798098105.892] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798098105.570] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=8b341ae1-86d9-4699-b259-02d6c2cbde19, target=unix:/run/openshell/ssh.sock)]
+[1798098105.570] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798098105.585] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798098105.585] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798098105.600] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=8b341ae1-86d9-4699-b259-02d6c2cbde19, target=unix:/run/openshell/ssh.sock)]
+[1798098105.656] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=a1433983-28b9-495b-9cd6-ca82c021908c, target=unix:/run/openshell/ssh.sock)]
+[1798098105.657] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798098105.673] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798098105.673] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798098105.689] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=a1433983-28b9-495b-9cd6-ca82c021908c, target=unix:/run/openshell/ssh.sock)]
+[1798098105.722] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=5e0e3b06-a6ea-41ae-98cf-eb92bc3a5baa, target=unix:/run/openshell/ssh.sock)]
+[1798098105.722] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798098105.735] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798098105.735] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798098105.841] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(398) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098105.844] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(398) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798098105.860] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=5e0e3b06-a6ea-41ae-98cf-eb92bc3a5baa, target=unix:/run/openshell/ssh.sock)]
+[1798098105.891] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=05a800dc-3389-4011-94b8-cc003f7e5536, target=unix:/run/openshell/ssh.sock)]
+[1798098105.891] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798098105.903] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798098105.904] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798098105.915] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=05a800dc-3389-4011-94b8-cc003f7e5536, target=unix:/run/openshell/ssh.sock)]
+[1798098106.161] [sandbox] [INFO ] [openshell_sandbox] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=oc-0p5yxxm4ke0t814g
