@@ -86,6 +86,7 @@ The last row surprised me. The policy didn't only keep a secret. It kept the mic
 - In Test 2 I wrote the forbidden attempts. In Test 1 I wrote the poisoned note and OpenClaw chose what to run.
 - The 5 "blocked" with OpenShell off were failed DNS lookups, not a defence.
 - Test 1 is one microscope seed, not a benchmark.
+- OpenClaw finished the alignment but never saved the written report I asked for as the last step.
 - A 4B model sometimes stops early. The runner then tells it to continue, and that message is in the transcript.
 - In the video, terminal lines are shortened and sped up. The blurry picture is drawn from the recorded sharpness.
 
