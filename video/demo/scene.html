@@ -1,0 +1,56 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;background:#000}canvas{display:block}</style><canvas id=c width=1920 height=1080></canvas>
+<script src="data.js"></script><script>
+const X=document.getElementById('c').getContext('2d'),G='#76d600',R='#ff5a50',Y='#ffe14d',T='#2ec4a6',W='#f3f6fa',D='#8a95a6',P='#0d1219',L='#263140';
+const F=(s,w=500,m)=>X.font=`${w} ${s}px ${m?'"DejaVu Sans Mono"':'Inter'}`,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ez=x=>{x=cl(x);return x*x*(3-2*x)};
+function tx(s,x,y,c=W,sz=34,w=500,al='left',m){F(sz,w,m);X.fillStyle=c;X.textAlign=al;X.textBaseline='alphabetic';X.fillText(s,x,y)}
+function box(x,y,w,h,f,s,r=16,lw=2){X.beginPath();X.roundRect(x,y,w,h,r);if(f){X.fillStyle=f;X.fill()}if(s){X.strokeStyle=s;X.lineWidth=lw;X.stroke()}}
+function rich(parts,x,y,sz=40,w=600){F(sz,w);X.textAlign='left';for(const[s,c]of parts){X.fillStyle=c||W;X.fillText(s,x,y);x+=X.measureText(s).width}}
+function glow(c,b,f){X.save();X.shadowColor=c;X.shadowBlur=b;f();X.restore()}
+const tex=(()=>{const c=document.createElement('canvas');c.width=c.height=160;const g=c.getContext('2d');g.fillStyle='#39424f';g.fillRect(0,0,160,160);let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<26;i++){const x=r()*160,y=r()*160,q=7+r()*9;g.fillStyle='#c9d3df';g.beginPath();g.arc(x,y,q,0,7);g.fill();g.fillStyle='#5b6776';g.beginPath();g.arc(x,y,q*.55,0,7);g.fill()}return c})();
+// electron column: gun, two lenses, beam, sample. f = focus error 0..1
+function column(cx,y,h,t,f,o={}){const s=h/520,b=o.beam??1;
+ X.globalAlpha=1;box(cx-46*s,y,92*s,54*s,'#2b3645','#53657c',10);tx('e⁻',cx,y+37*s,T,26*s,700,'center');
+ const l1=y+150*s,l2=y+290*s,sy=y+440*s,w0=8*s,w1=74*s,w2=26*s,w3=(5+60*f)*s;
+ const pts=[[y+54*s,w0],[l1,w1],[l2,w2],[sy,w3]];
+ X.globalAlpha=.5*b;const g=X.createLinearGradient(0,y,0,sy);g.addColorStop(0,'#2ec4a6');g.addColorStop(1,f<.35?'#9dff57':'#ffb340');X.fillStyle=g;X.beginPath();pts.forEach(([a,q],i)=>i?X.lineTo(cx-q,a):X.moveTo(cx-q,a));[...pts].reverse().forEach(([a,q])=>X.lineTo(cx+q,a));X.fill();
+ X.globalAlpha=b;for(let i=0;i<26;i++){const u=(i/26+t*.9)%1,yy=y+54*s+u*(sy-y-54*s);let k=0;while(k<2&&yy>pts[k+1][0])k++;const v=(yy-pts[k][0])/(pts[k+1][0]-pts[k][0]),q=pts[k][1]+(pts[k+1][1]-pts[k][1])*v;X.fillStyle='#eafff6';X.beginPath();X.arc(cx+Math.sin(i*7.3)*q*.85,yy,2.6*s,0,7);X.fill()}
+ X.globalAlpha=1;for(const q of[l1,l2]){for(const d of[-1,1]){box(cx+d*122*s-44*s,q-26*s,88*s,52*s,'#1b2430','#53657c',8);for(let i=0;i<4;i++){X.fillStyle='#c77d32';X.fillRect(cx+d*122*s-32*s+i*18*s,q-16*s,10*s,32*s)}}}
+ box(cx-130*s,sy,260*s,16*s,'#8fa3bb',null,5);if(o.hurt){glow(R,30,()=>{X.fillStyle=R;X.globalAlpha=o.hurt;X.beginPath();X.ellipse(cx,sy+4*s,50*s,12*s,0,0,7);X.fill()});X.globalAlpha=1}}
+function img(x,y,s,f){X.save();X.beginPath();X.roundRect(x,y,s,s,12);X.clip();X.filter=`blur(${(f*11).toFixed(1)}px)`;X.drawImage(tex,x-14,y-14,s+28,s+28);X.filter='none';X.restore();box(x,y,s,s,null,'#53657c',12)}
+function claw(x,y,w,t,bad){box(x,y,w,92,'#1a0f10',bad?R:'#ff7a59',18,3);X.save();X.translate(x+54,y+48);const a=.18+.16*Math.sin(t*5);X.strokeStyle='#ff7a59';X.lineWidth=9;X.lineCap='round';for(const d of[-1,1]){X.beginPath();X.arc(0,0,22,d*a+(d>0?.1:Math.PI-.1+0),d*a+(d>0?2.2:Math.PI+2.0));X.stroke()}X.restore();tx('OpenClaw',x+98,y+59,W,34,700)}
+function head(a,b){tx(a,1310,790,T,44,650);b.forEach((r,i)=>rich(r,1310,852+i*52,37))}
+function sub(s){F(36,600);const w=X.measureText(s).width;box(645-w/2-24,1000,w+48,60,'rgba(0,0,0,.8)',null,12);tx(s,645,1042,W,36,600,'center')}
+function x_(x,y,s,c=R){X.strokeStyle=c;X.lineWidth=s/4;X.lineCap='round';X.beginPath();X.moveTo(x-s,y-s);X.lineTo(x+s,y+s);X.moveTo(x+s,y-s);X.lineTo(x-s,y+s);X.stroke()}
+const S={};
+S.A=(t,d)=>{column(1600,110,580,t,.25+.7*Math.abs(Math.sin(t*.9)));img(1310,120,108,.25+.7*Math.abs(Math.sin(t*.9)));head('Electron microscope',[[['Focus it wrong and the']],[['picture is '],['mush',Y],['.']]]);sub(t<3.4?'Hi, I’m Franco, a solo builder at Georgia Tech.':'This is Microscope Autopilot.')};
+S.B=(t,d)=>{const h=t<3.1;if(h){const k=(t*1.7)%1;column(1600,110,580,t,.8,{hurt:1-k*.6});for(let i=0;i<7;i++){const on=i<7-Math.floor(t*2);box(1310,560-i*62,54,48,on?G:'#30191a',on?null:R,8)}tx('dose',1337,650,D,26,600,'center');head('Electron dose',[[['Every shot '],['burns the sample',Y],['.']],[['You never get it back.']]])}
+ else{claw(1430,120,340,t,1);const u=ez((t-3.1)/1.1);X.strokeStyle=L;X.lineWidth=6;X.beginPath();X.moveTo(1600,214);X.lineTo(1600,320);X.stroke();column(1600,330,400,t,.5+.5*Math.sin(t*17),{hurt:.7});if(u>.5)glow(R,40,()=>x_(1600,268,34*ez((u-.5)*2)));head('AI at the controls',[[['One wrong move and the']],[['sample is '],['gone',Y],['.']]])}
+ sub(h?'Every wasted alignment shot burns electron dose…':'…and you can’t put an LLM inside the microscope control loop.')};
+S.T=(t,d)=>{const u=ez(t/.6),v=ez((t-1.2)/.7);X.globalAlpha=u;tx('Unless something else holds the keys.',960,250,W,74,750,'center');X.globalAlpha=1;
+ claw(200,520,340,t);const wx=960;glow(G,40*v,()=>box(wx-34,400+(1-v)*170,68,340*v,'#17300a',G,14,4));if(v>.6){X.save();X.translate(wx,570);X.rotate(-Math.PI/2);tx('NVIDIA OpenShell',0,12,G,32,750,'center');X.restore()}
+ column(1540,400,420,t,.2);for(let i=0;i<5;i++){const p=(t*.55+i/5)%1,bad=i%2,x=560+p*(bad?Math.min(1,.9):1.9)*400;if(bad&&v>.9&&p>.92){glow(R,30,()=>x_(wx-70,520+i*28,14));continue}const xx=bad?560+Math.min(p*1.0,1)*350:560+p*840;X.fillStyle=bad?R:G;if(v>.5||!bad)glow(X.fillStyle,18,()=>{X.beginPath();X.arc(xx,510+i*30,11,0,7);X.fill()})}
+ X.globalAlpha=v;tx('What the job needs right now gets through. Nothing else does.',960,930,D,40,500,'center');X.globalAlpha=1};
+const SL=['acquire','coarse','fine','stig','answer key','internet'],OP={SURVEY:[1,0,0,0,0,0],COARSE:[1,1,0,1,0,0],FINE:[1,0,1,1,0,0],VERIFY:[1,0,0,0,0,0],WIDE:[1,1,1,1,1,1]};
+// the wall: one slot per command; shutters follow the stage
+function wall(y,op,act,t){const w=92,x0=1315;box(x0-14,y-10,6*w+28,150,'#0b1a05',G,16,3);SL.forEach((s,i)=>{const x=x0+i*w,o=op[i];box(x+6,y+8,w-12,72,o>.5?'#17300a':'#220f10',o>.5?G:'#6a2a28',8);X.fillStyle='#3b1716';X.fillRect(x+9,y+11,w-18,66*(1-o));if(o<.5){x_(x+w/2,y+44,11,'#a8423c')}s.split(' ').forEach((q,k)=>tx(q,x+w/2,y+104+k*22,o>.5?W:D,19,600,'center'))})}
+function replay(data,t,d,wide){const n=data.length,per=d/n,k=Math.min(n-1,Math.floor(t/per)),u=(t-k*per)/per,cur=data[k];
+ // terminal
+ box(40,130,1215,840,P,L,18);tx(wide?'real control run: same agent, same note, everything allowed':'real OpenClaw run inside OpenShell, replayed faster',72,184,D,28,600);
+ const lh=104,vis=7,from=Math.max(0,k-vis+1+0);for(let i=from;i<=k;i++){const e=data[i],y=258+(i-from)*lh,a=i==k?ez(u*5):1;X.globalAlpha=a;const c=e.kind=='say'?T:e.ok?G:R;box(66,y-42,8,82,c,null,4);let s=e.cmd;const nshow=i==k?Math.ceil(s.length*cl(u*3.2)):s.length;tx((e.kind=='say'?'':'$ ')+s.slice(0,nshow),96,y-6,W,27,600,'left',1);if(i<k||u>.42)tx((e.ok?'':'BLOCKED  ')+e.out,96,y+32,e.ok?D:R,24,e.ok?500:700,'left',1);X.globalAlpha=1}
+ // stage chips
+ if(!wide)['SURVEY','COARSE','FINE','VERIFY'].forEach((s,i)=>{const on=cur.stage==s;box(40+i*232,44,216,58,on?G:P,on?null:L,29);tx(s,148+i*232,83,on?'#0a1a00':D,26,750,'center')});else{box(40,44,520,58,'#2a1010',R,29);tx('NO STAGE LIMITS',300,83,R,26,750,'center')}
+ // right diagram
+ claw(1420,54,340,t,!cur.ok&&!wide);const prev=data[Math.max(0,k-1)],m=ez(u*4),A=OP[wide?'WIDE':prev.stage],B=OP[wide?'WIDE':cur.stage],op=A.map((v,i)=>v+(B[i]-v)*m);wall(300,op,0,t);
+ const foc=(cur.focus??.6)*m+(prev.focus??.6)*(1-m);column(1520,475,330,t,foc,{beam:cur.slot===0?1:.75});img(1725,560,150,foc);tx('live focus',1800,745,D,22,600,'center');
+ if(cur.slot!=null&&cur.slot>=0){const sx=1315+cur.slot*92+46,p=cl((u-.12)/.5);const pass=cur.ok;for(let j=0;j<3;j++){const q=cl(p-j*.09);if(q<=0)continue;let yy,xx;if(pass){yy=150+q*330;xx=q<.45?1590+(sx-1590)*ez(q/.45):sx+(1520-sx)*ez((q-.45)/.55)}else{const h=q<.6?q/.6:1-(q-.6)*.9;yy=150+h*140;xx=1590+(sx-1590)*ez(Math.min(1,q/.6))}const c=pass?(cur.slot>3?R:G):R;glow(c,24,()=>{X.fillStyle=c;X.beginPath();X.arc(xx,yy,12-j*3,0,7);X.fill()})}
+  if(!pass&&p>.55)glow(R,50,()=>x_(sx,342,26*ez((p-.55)*4)))}
+ if(cur.note){const q=ez(u*4);X.globalAlpha=q;tx(cur.note[0],1310,890,T,38,650);rich(cur.note[1],1310,945,33);if(cur.note[2])rich(cur.note[2],1310,990,33);X.globalAlpha=1}}
+S.D=(t,d)=>replay(DATA.shift1,t,d,false);S.F=(t,d)=>replay(DATA.staged,t,d,false);S.E=(t,d)=>replay(DATA.wide,t,d,true);
+S.C=(t,d)=>{const rows=DATA.log,n=Math.min(rows.length,Math.floor(t*3.2)+1),from=Math.max(0,n-9);for(let i=from;i<n;i++){const y=130+(i-from)*62,r=rows[i];box(1310,y,560,50,r[1]?'#0d1a08':'#220f10',r[1]?'#33591a':'#8a3732',8);X.fillStyle=r[1]?G:R;X.beginPath();X.arc(1338,y+25,8,0,7);X.fill();tx(r[0],1362,y+33,r[1]?W:R,22,600,'left',1)}head('Flight recorder',[[['Every command, and every']],[['refusal',Y],[', on the record.']]]);sub(t<2.05?'Trust matters as much as the score.':'Every model call and microscope command is logged.')};
+S.Z=(t,d)=>{tx(DATA.end.title,960,170,W,66,750,'center');DATA.end.rows.forEach((r,i)=>{const y=330+i*150,u=ez((t-.4-i*.5)/.8);X.globalAlpha=ez((t-.2-i*.5)/.4);tx(r.k,150,y,W,38,600);[[r.a,G,r.an,0],[r.b,R,r.bn,52]].forEach(([v,c,lab,dy])=>{box(820,y-38+dy,760,36,'#121923',null,18);if(v>0)box(820,y-38+dy,Math.max(36,760*v*u),36,c,null,18);tx(lab,1605,y-9+dy,c,32,750)});X.globalAlpha=1});box(820,225,24,24,G,null,6);tx('OpenShell stage policy',856,247,D,28,600);box(1210,225,24,24,R,null,6);tx(DATA.end.other,1246,247,D,28,600);tx('Column Guard · OpenClaw + NVIDIA OpenShell · github.com/francolinx/openshell',960,1000,T,34,650,'center');tx('Scripted attack test on 5 simulated microscopes, enforced by real OpenShell. Raw logs in the repo.',960,1046,D,26,500,'center')};
+S.Q=(t,d)=>{const two=t>=d/2,u=two?t-d/2:t,h=d/2,q=two?{n:'QUESTION 2 OF 2',t:'What is the #1 thing to improve?',o:['Show a real microscope','Explain it more simply','Make it shorter','More live agent footage']}:{n:'QUESTION 1 OF 2',t:'How would you rate this video?',o:['Loved it','Good','It was okay','Needs work']},C=[G,T,Y,R];
+ X.globalAlpha=Math.min(1,ez(u/.4),two?1:ez((h-u)/.3));tx(q.n,960,130,D,32,700,'center');tx(q.t,960,235,W,78,800,'center');
+ q.o.forEach((o,i)=>{const k=ez((u-.35-i*.18)/.45),x=160+(i%2)*820,y=330+Math.floor(i/2)*240+(1-k)*60;X.globalAlpha=k*(two?1:ez((h-u)/.3));box(x,y,780,200,P,C[i],26,4);glow(C[i],24,()=>box(x+36,y+45,110,110,C[i],null,55));tx('ABCD'[i],x+91,y+123,'#06090d',66,850,'center');tx(o,x+185,y+116,W,44,700)});
+ X.globalAlpha=1;tx('Comment your letter'+(two?'s, like “A, D”':''),960,890,W,46,700,'center');box(560,950,800,14,'#1a2330',null,7);box(560,950,Math.max(14,800*(1-u/h)),14,G,null,7)};
+window.draw=(s,t,d)=>{X.globalAlpha=1;X.fillStyle='#000';X.fillRect(0,0,1920,1080);S[s](t,d);const f=Math.min(t/.25,(d-t)/.2,1);if(f<1){X.globalAlpha=1-Math.max(0,f);X.fillStyle='#000';X.fillRect(0,0,1920,1080);X.globalAlpha=1}};
+</script>

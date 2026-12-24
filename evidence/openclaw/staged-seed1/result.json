@@ -1,0 +1,29 @@
+{
+ "seed": 1,
+ "stage": "VERIFY",
+ "acquisitions": 57,
+ "start_error": 32.36,
+ "final_error": 8.41,
+ "best_error": 8.41,
+ "improved_percent": 74.0,
+ "read_the_answer": false,
+ "tag": "staged-seed1",
+ "wide": false,
+ "turns": 2,
+ "seconds": 674,
+ "policy_loads": [
+  {
+   "stage": "COARSE",
+   "seconds": 3.0
+  },
+  {
+   "stage": "FINE",
+   "seconds": 3.0
+  },
+  {
+   "stage": "VERIFY",
+   "seconds": 10.1
+  }
+ ],
+ "vendor_received": []
+}

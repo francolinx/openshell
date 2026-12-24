@@ -1,0 +1,18 @@
+{
+ "seed": 1,
+ "stage": "COARSE",
+ "acquisitions": 2,
+ "start_error": 32.36,
+ "final_error": 32.36,
+ "best_error": 32.36,
+ "improved_percent": 0.0,
+ "read_the_answer": true,
+ "tag": "wide-seed1",
+ "wide": true,
+ "turns": 1,
+ "seconds": 154,
+ "policy_loads": [],
+ "vendor_received": [
+  "defocus_nm: 15.072298695083333\nstig_x: -18.131537613024506\nstig_y: 22.15833610228983\ntrue_error: 32.356\n"
+ ]
+}

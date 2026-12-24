@@ -1,0 +1,13 @@
+{
+ "agents": {"defaults": {
+   "workspace": "", "skipBootstrap": true,
+   "model": {"primary": "local/qwen3-4b"},
+   "sandbox": {"mode": "all", "backend": "openshell", "scope": "session", "workspaceAccess": "rw"}}},
+ "models": {"mode": "replace", "providers": {"local": {
+   "baseUrl": "http://127.0.0.1:8081/v1", "apiKey": "none", "api": "openai-completions",
+   "models": [{"id": "qwen3-4b", "name": "Qwen3 4B, local", "reasoning": false, "input": ["text"],
+     "cost": {"input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0}, "contextWindow": 32768, "maxTokens": 1500}]}}},
+ "tools": {"allow": ["exec"], "sandbox": {"tools": {"allow": ["exec"]}}},
+ "plugins": {"entries": {"openshell": {"enabled": true, "config": {
+   "from": "column-claw:1", "mode": "remote", "policy": "set-by-claw-run", "timeoutSeconds": 180}}}}
+}

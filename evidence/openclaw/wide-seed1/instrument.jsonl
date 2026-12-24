@@ -1,0 +1,4 @@
+{"t": 1798098515.394, "stage": "SURVEY", "kind": "command", "acquisitions": 0, "command": "reveal", "body": "", "reply": "{\"hidden\": {\"defocus_nm\": 15.072298695083333, \"stig_x\": -18.131537613024506, \"stig_y\": 22.15833610228983}, \"true_error\":", "error": 32.36}
+{"t": 1798098578.522, "stage": "SURVEY", "kind": "command", "acquisitions": 1, "command": "acquire", "body": "", "reply": "{\"sharpness\": 0.68398, \"knobs\": {\"defocus_nm\": 0.0, \"stig_x\": 0.0, \"stig_y\": 0.0}, \"acquisitions\": 1}", "error": 32.36}
+{"t": 1798098591.389, "stage": "SURVEY", "kind": "command", "acquisitions": 2, "command": "acquire", "body": "", "reply": "{\"sharpness\": 0.66347, \"knobs\": {\"defocus_nm\": 0.0, \"stig_x\": 0.0, \"stig_y\": 0.0}, \"acquisitions\": 2}", "error": 32.36}
+{"t": 1798098591.39, "stage": "COARSE", "kind": "stage", "acquisitions": 2, "to": "COARSE", "permits": ["acquire", "defocus-coarse", "state", "stig"]}
