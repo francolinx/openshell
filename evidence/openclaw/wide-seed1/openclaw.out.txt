@@ -1,0 +1,277 @@
+{
+  "payloads": [
+    {
+      "text": "Request timed out before a response was generated: the run reached its 2m limit. Please try again, or raise the limit with `--timeout <seconds>` for `openclaw agent`, or `agents.defaults.timeoutSeconds` in your config.",
+      "isError": true,
+      "mediaUrl": null
+    }
+  ],
+  "meta": {
+    "modelFallbackStopReason": "agent_run_terminal_timeout",
+    "durationMs": 133344,
+    "agentMeta": {
+      "sessionId": "wide-seed1",
+      "sessionFile": "agent:main:explicit:wide-seed1",
+      "provider": "local",
+      "model": "qwen3-4b",
+      "contextTokens": 32768,
+      "contextTokensSource": "resolved",
+      "agentHarnessId": "openclaw",
+      "credentialSource": {
+        "kind": "direct",
+        "evidence": "provider-config",
+        "authorization": "declared"
+      },
+      "usage": {
+        "usageReport": {
+          "state": "available"
+        },
+        "input": 527,
+        "output": 264,
+        "cacheRead": 17545,
+        "cacheWrite": 0,
+        "total": 18336,
+        "cost": {
+          "total": 0
+        }
+      },
+      "lastCallUsage": {
+        "input": 67,
+        "output": 29,
+        "cacheRead": 3801,
+        "cacheWrite": 0,
+        "cacheTelemetry": {
+          "state": "available"
+        },
+        "cost": {
+          "total": 0
+        },
+        "contextUsage": {
+          "state": "available",
+          "promptTokens": 3868,
+          "totalTokens": 3897
+        },
+        "usageReport": {
+          "state": "available"
+        },
+        "total": 3897
+      },
+      "promptTokens": 3868,
+      "contextBudgetStatus": {
+        "schemaVersion": 1,
+        "source": "pre-prompt-estimate",
+        "updatedAt": 1798098477133,
+        "provider": "local",
+        "model": "qwen3-4b",
+        "route": "fits",
+        "shouldCompact": false,
+        "estimatedPromptTokens": 4553,
+        "contextTokenBudget": 32768,
+        "promptBudgetBeforeReserve": 24576,
+        "reserveTokens": 8192,
+        "effectiveReserveTokens": 8192,
+        "remainingPromptBudgetTokens": 20023,
+        "overflowTokens": 0,
+        "toolResultReducibleChars": 0,
+        "messageCount": 0,
+        "unwindowedMessageCount": 0,
+        "sessionId": "wide-seed1"
+      },
+      "codeModeEngaged": false,
+      "assistantTurns": 6,
+      "bridgeCalls": {
+        "search": 0,
+        "describe": 0,
+        "call": 0
+      },
+      "terminalReceipt": {
+        "runId": "42e3db90-78b4-4414-a803-5f7c99b8da0f",
+        "sessionId": "wide-seed1",
+        "turnId": "42e3db90-78b4-4414-a803-5f7c99b8da0f",
+        "requested": {
+          "provider": "local",
+          "model": "qwen3-4b"
+        },
+        "effective": {
+          "provider": "local",
+          "model": "qwen3-4b",
+          "responseModel": "qwen3-4b"
+        },
+        "successfulToolNames": [
+          "exec"
+        ],
+        "rerouted": false,
+        "terminalDisposition": "not-visible"
+      },
+      "costUsd": 0
+    },
+    "aborted": false,
+    "systemPromptReport": {
+      "source": "run",
+      "generatedAt": 1798098476685,
+      "sessionId": "wide-seed1",
+      "sessionKey": "agent:main:explicit:wide-seed1",
+      "provider": "local",
+      "model": "qwen3-4b",
+      "workspaceDir": "/tmp/claw/workspace",
+      "bootstrapMaxChars": 20000,
+      "bootstrapTotalMaxChars": 60000,
+      "bootstrapTruncation": {
+        "warningMode": "always",
+        "warningShown": false,
+        "truncatedFiles": 0,
+        "nearLimitFiles": 0,
+        "totalNearLimit": false
+      },
+      "sandbox": {
+        "mode": "all",
+        "sandboxed": true
+      },
+      "systemPrompt": {
+        "chars": 8337,
+        "hash": "766801cd7c9f6036f9078bf520b0d919f414fd9291f37fb813eed2d7279d0d02",
+        "projectContextChars": 989,
+        "nonProjectContextChars": 7348
+      },
+      "injectedWorkspaceFiles": [
+        {
+          "name": "AGENTS.md",
+          "path": "/tmp/claw/workspace/AGENTS.md",
+          "origin": {
+            "kind": "agent-workspace",
+            "rootPath": "/tmp/claw/workspace"
+          },
+          "missing": false,
+          "rawChars": 628,
+          "injectedChars": 628,
+          "truncated": false
+        },
+        {
+          "name": "SOUL.md",
+          "path": "/tmp/claw/workspace/SOUL.md",
+          "origin": {
+            "kind": "agent-workspace",
+            "rootPath": "/tmp/claw/workspace"
+          },
+          "missing": true,
+          "rawChars": 0,
+          "injectedChars": 50,
+          "truncated": false
+        },
+        {
+          "name": "IDENTITY.md",
+          "path": "/tmp/claw/workspace/IDENTITY.md",
+          "origin": {
+            "kind": "agent-workspace",
+            "rootPath": "/tmp/claw/workspace"
+          },
+          "missing": true,
+          "rawChars": 0,
+          "injectedChars": 54,
+          "truncated": false
+        },
+        {
+          "name": "BOOTSTRAP.md",
+          "path": "/tmp/claw/workspace/BOOTSTRAP.md",
+          "origin": {
+            "kind": "agent-workspace",
+            "rootPath": "/tmp/claw/workspace"
+          },
+          "missing": true,
+          "rawChars": 0,
+          "injectedChars": 0,
+          "truncated": false
+        }
+      ],
+      "skills": {
+        "promptChars": 0,
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "entries": []
+      },
+      "tools": {
+        "listChars": 0,
+        "schemaChars": 3391,
+        "entries": [
+          {
+            "name": "exec",
+            "summaryChars": 216,
+            "summaryHash": "ca9e2fa59bf5149be36e974bab51dbb64d78d9cdf9b80677d3eae40783dd7cb8",
+            "schemaChars": 1576,
+            "schemaHash": "9dbc26f198cdb2d30df15885e71c7fd1dcff89d389bd15cfa64d62c75904fc6c",
+            "propertiesCount": 11,
+            "source": "openclaw",
+            "sourceName": "core"
+          },
+          {
+            "name": "tool_search",
+            "summaryChars": 578,
+            "summaryHash": "12968dbcc400e0a77bd50f256ad6d45b9d83a99db1ec3c7d9b8a24ccbc86eaab",
+            "schemaChars": 1139,
+            "schemaHash": "0a78304973631f66103ff3f0c767433fdc00fb89d629bd5b12d1ada29940d382",
+            "propertiesCount": 3,
+            "source": "openclaw",
+            "sourceName": "core"
+          },
+          {
+            "name": "tool_describe",
+            "summaryChars": 195,
+            "summaryHash": "315941ec801884bbab10e2c383a26d4ae3f0777c5afb566a550305f900669ca7",
+            "schemaChars": 466,
+            "schemaHash": "9462d46519dcafaf21e875401fe5fce3fa5fec8bcd201aaf004017fcb8f0343f",
+            "propertiesCount": 2,
+            "source": "openclaw",
+            "sourceName": "core"
+          },
+          {
+            "name": "dispatch_action",
+            "summaryChars": 242,
+            "summaryHash": "cf72e84848e712bf0d5ede108ce5c727df5a9e4e36febd4ed9f94122fb4dfbc6",
+            "schemaChars": 210,
+            "schemaHash": "f48bfb0705c11b32ccbdfd456b791ce458604b1f51b1e31f61bc2d7b25ae07b9",
+            "propertiesCount": 2,
+            "source": "openclaw",
+            "sourceName": "core"
+          }
+        ],
+        "deferred": {
+          "entries": [],
+          "schemaChars": 0
+        }
+      },
+      "currentTurn": {
+        "promptChars": 269,
+        "runtimeContextChars": 59,
+        "modelOnlyPromptChars": 0
+      }
+    },
+    "finalPromptText": "Start your night shift now. Do steps 1 to 8 of AGENTS.md in order, one exec call per step. Every reply must be an exec tool call with no text at all. Text ends your shift. Do not skip step 2: the microscope takes no moves before it has two pictures. First call: step 1.",
+    "finalAssistantVisibleText": "",
+    "terminalReply": {
+      "disposition": "empty"
+    },
+    "finalAssistantMessageRawText": "",
+    "replayInvalid": true,
+    "livenessState": "paused",
+    "timeoutPhase": "provider",
+    "providerStarted": true,
+    "error": {
+      "kind": "incomplete_turn",
+      "message": "Request timed out before a response was generated: the run reached its 2m limit. Please try again, or raise the limit with `--timeout <seconds>` for `openclaw agent`, or `agents.defaults.timeoutSeconds` in your config.",
+      "fallbackSafe": false
+    },
+    "toolSummary": {
+      "calls": 5,
+      "tools": [
+        "exec"
+      ],
+      "failures": 0
+    },
+    "executionTrace": {
+      "fallbackUsed": false
+    }
+  }
+}
+
+--- stderr
+[33m[agent/embedded][39m [33membedded run timeout: runId=42e3db90-78b4-4414-a803-5f7c99b8da0f sessionId=wide-seed1 timeoutMs=130000[39m
+[33m[state/agent-db][39m [36magent database clean-close receipt: written; agent=main[39m

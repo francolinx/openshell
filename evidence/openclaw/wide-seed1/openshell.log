@@ -1,0 +1,249 @@
+[1798098498.388] [gateway] [INFO ] [openshell_server::grpc::sandbox] minted sandbox JWT
+[1798098498.393] [gateway] [INFO ] [openshell_server::grpc::sandbox] CreateSandbox request completed successfully
+[1798098498.700] [sandbox] [INFO ] [openshell_sandbox] Starting sandbox command=["sleep", "infinity"]
+[1798098498.700] [sandbox] [INFO ] [openshell_sandbox] Fetching sandbox policy via gRPC endpoint=https://host.openshell.internal:17670/ sandbox_id=4e78aceb-138d-411f-a4bc-8f0509eae7be
+[1798098498.708] [gateway] [INFO ] [openshell_server::grpc::policy] GetSandboxConfig served from spec (backfilled version 1)
+[1798098498.732] [gateway] [INFO ] [openshell_server::grpc::policy] GetSandboxProviderEnvironment request completed successfully
+[1798098498.823] [gateway] [INFO ] [openshell_server::grpc::policy] ReportPolicyStatus: sandbox reported policy load result
+[1798098498.828] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: accepted
+[1798098498.889] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798098498.890] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798098498.969] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798098498.969] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798098499.027] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798098499.027] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798098499.085] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798098499.086] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798098499.146] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798098499.146] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798098498.710] [sandbox] [OCSF ] [ocsf] CONFIG:ENRICHED [INFO] Enriched policy with baseline filesystem paths for proxy mode
+[1798098498.721] [sandbox] [INFO ] [openshell_sandbox] Creating OPA engine from proto policy data
+[1798098498.722] [sandbox] [INFO ] [openshell_supervisor_network::opa] Configured OPA runtime binary identity mode require_binary_identity=true source=proto
+[1798098498.722] [sandbox] [OCSF ] [ocsf] CONFIG:CONFIGURED [INFO] OPA runtime binary identity mode configured [source:proto require_binary_identity:true] [source:proto]
+[1798098498.733] [sandbox] [OCSF ] [ocsf] CONFIG:LOADED [INFO] Fetched provider environment [env_count:0]
+[1798098498.733] [sandbox] [OCSF ] [ocsf] CONFIG:CREATING [INFO] Creating network namespace [ns:sandbox-323ce33d host_veth:veth-h-323ce33d sandbox_veth:veth-s-323ce33d]
+[1798098498.790] [sandbox] [OCSF ] [ocsf] CONFIG:CREATED [INFO] Network namespace created [ns:sandbox-323ce33d host_ip:10.200.0.1 sandbox_ip:10.200.0.2]
+[1798098498.790] [sandbox] [OCSF ] [ocsf] CONFIG:DEGRADED [MED] nft not found; bypass detection rules will not be installed [ns:sandbox-323ce33d]
+[1798098498.797] [sandbox] [OCSF ] [ocsf] CONFIG:ENABLED [INFO] TLS termination enabled: ephemeral CA generated
+[1798098498.797] [sandbox] [INFO ] [openshell_supervisor_network::inference_routes] Fetching inference route bundle from gateway endpoint=https://host.openshell.internal:17670/
+[1798098498.801] [sandbox] [OCSF ] [ocsf] CONFIG:LOADED [INFO] Loaded inference route bundle [route_count:0 revision:d1fba762150c532c]
+[1798098498.801] [sandbox] [OCSF ] [ocsf] CONFIG:WAITING [INFO] Inference route bundle is empty; keeping routing enabled and waiting for refresh
+[1798098498.801] [sandbox] [OCSF ] [ocsf] CONFIG:ENABLED [INFO] Inference routing enabled with local execution [route_count:0]
+[1798098498.811] [sandbox] [OCSF ] [ocsf] NET:LISTEN [INFO] 10.200.0.1:3128
+[1798098498.811] [sandbox] [WARN ] [openshell_supervisor_network::proxy] host.openshell.internal maps to a non-link-local IP; trusted-gateway SSRF exemption disabled ip=172.18.0.1
+[1798098498.812] [sandbox] [OCSF ] [ocsf] CONFIG:VALIDATED [INFO] Validated 'sandbox' user exists in image
+[1798098498.812] [sandbox] [OCSF ] [ocsf] CONFIG:VALIDATED [INFO] Validated 'sandbox' group exists in image
+[1798098498.813] [sandbox] [INFO ] [openshell_supervisor_process::process] Preparing managed workspace gid=Some(Gid(1500)) path=/sandbox uid=Some(Uid(1500))
+[1798098498.822] [sandbox] [WARN ] [openshell_supervisor_process::process] runtime cgroup pids.max is unavailable (No such file or directory (os error 2)); configure the compute driver or container runtime to enforce a PID limit
+[1798098498.822] [sandbox] [OCSF ] [ocsf] CONFIG:PROBED [INFO] Landlock filesystem sandbox available [abi:v7 compat:HardRequirement ro:10 rw:4]
+[1798098498.822] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798098498.822] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798098498.824] [sandbox] [OCSF ] [ocsf] CONFIG:LOADED [INFO] Acknowledged initial policy revision as loaded [version:2] [hash:52acec8ffafd0fe7d4d340e05922724b4af1c1d30e4ea3edff0ffa00f85efc7c]
+[1798098498.825] [sandbox] [OCSF ] [ocsf] SSH:LISTEN [INFO]
+[1798098498.825] [sandbox] [OCSF ] [ocsf] LIFECYCLE:INSTALL [INFO] OpenShell Sandbox Supervisor success
+[1798098498.826] [sandbox] [INFO ] [openshell_supervisor_process::run] supervisor session task spawned
+[1798098498.826] [sandbox] [OCSF ] [ocsf] PROC:LAUNCH [INFO] sleep(26)
+[1798098498.830] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] host.openshell.internal:17670
+[1798098498.889] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=5536f08e-5598-4dd5-a89d-aef5bdd152d8, target=unix:/run/openshell/ssh.sock)]
+[1798098498.889] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798098498.901] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798098498.901] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798098498.919] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=5536f08e-5598-4dd5-a89d-aef5bdd152d8, target=unix:/run/openshell/ssh.sock)]
+[1798098498.968] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=c6151822-0074-411e-a82c-b9e42bedf307, target=unix:/run/openshell/ssh.sock)]
+[1798098498.968] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798098498.980] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798098498.980] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798098498.992] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=c6151822-0074-411e-a82c-b9e42bedf307, target=unix:/run/openshell/ssh.sock)]
+[1798098499.027] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=f8342c72-3096-4559-8c62-889dbb7e836f, target=unix:/run/openshell/ssh.sock)]
+[1798098499.027] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798098499.039] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798098499.039] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798098499.052] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=f8342c72-3096-4559-8c62-889dbb7e836f, target=unix:/run/openshell/ssh.sock)]
+[1798098499.085] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=988208d8-56a6-4847-a221-2ec2112e8a4a, target=unix:/run/openshell/ssh.sock)]
+[1798098499.085] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798098499.097] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798098499.097] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798098499.109] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=988208d8-56a6-4847-a221-2ec2112e8a4a, target=unix:/run/openshell/ssh.sock)]
+[1798098499.146] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=a416a96e-c571-40f4-997e-3e3eba43c610, target=unix:/run/openshell/ssh.sock)]
+[1798098499.146] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798098499.158] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798098499.158] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798098499.171] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=a416a96e-c571-40f4-997e-3e3eba43c610, target=unix:/run/openshell/ssh.sock)]
+[1798098499.224] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798098499.224] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798098499.308] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798098499.308] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798098499.396] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798098499.397] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798098499.499] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798098499.499] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798098499.562] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798098499.562] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798098499.623] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798098499.623] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798098499.223] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=df28872d-4c51-4694-8fed-ad7152082890, target=unix:/run/openshell/ssh.sock)]
+[1798098499.223] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798098499.235] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798098499.235] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798098499.250] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=df28872d-4c51-4694-8fed-ad7152082890, target=unix:/run/openshell/ssh.sock)]
+[1798098499.307] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=55c1cccd-7851-4e05-a1b8-2b4cf7dee723, target=unix:/run/openshell/ssh.sock)]
+[1798098499.308] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798098499.321] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798098499.321] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798098499.337] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=55c1cccd-7851-4e05-a1b8-2b4cf7dee723, target=unix:/run/openshell/ssh.sock)]
+[1798098499.396] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=a371bdef-bc2c-4e61-8ba5-6c56058a8c7b, target=unix:/run/openshell/ssh.sock)]
+[1798098499.396] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798098499.408] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798098499.408] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798098499.417] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=a371bdef-bc2c-4e61-8ba5-6c56058a8c7b, target=unix:/run/openshell/ssh.sock)]
+[1798098499.498] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=af5901f8-d4b0-45d2-af2b-b59157b5fc76, target=unix:/run/openshell/ssh.sock)]
+[1798098499.499] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798098499.509] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798098499.510] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798098499.526] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=af5901f8-d4b0-45d2-af2b-b59157b5fc76, target=unix:/run/openshell/ssh.sock)]
+[1798098499.547] [sandbox] [INFO ] [openshell_supervisor_network::run] Container filesystem accessible, resolving policy binary symlinks attempt=1 pid=26
+[1798098499.547] [sandbox] [INFO ] [openshell_supervisor_network::opa] Configured OPA runtime binary identity mode require_binary_identity=true source=proto
+[1798098499.547] [sandbox] [OCSF ] [ocsf] CONFIG:CONFIGURED [INFO] OPA runtime binary identity mode configured [source:proto require_binary_identity:true] [source:proto]
+[1798098499.552] [sandbox] [INFO ] [openshell_supervisor_network::run] Policy binary symlink resolution complete (check logs above for per-binary results) pid=26
+[1798098499.562] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=f02e2df0-247c-47f6-bcf8-29cad184674c, target=unix:/run/openshell/ssh.sock)]
+[1798098499.562] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798098499.575] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798098499.575] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798098499.589] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=f02e2df0-247c-47f6-bcf8-29cad184674c, target=unix:/run/openshell/ssh.sock)]
+[1798098499.623] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=a6611a53-c2b5-4e17-8da3-f64d9b25b7c1, target=unix:/run/openshell/ssh.sock)]
+[1798098499.623] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798098499.636] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798098499.636] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798098499.647] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=a6611a53-c2b5-4e17-8da3-f64d9b25b7c1, target=unix:/run/openshell/ssh.sock)]
+[1798098514.933] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798098514.934] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798098515.018] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798098515.018] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798098515.083] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798098515.083] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798098514.933] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=21675241-0ab9-41ac-a2ea-8b18c1ef0ace, target=unix:/run/openshell/ssh.sock)]
+[1798098514.933] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798098514.945] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798098514.945] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798098514.956] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=21675241-0ab9-41ac-a2ea-8b18c1ef0ace, target=unix:/run/openshell/ssh.sock)]
+[1798098515.017] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=b4d0e7ca-7962-4931-8382-924e6c77abc0, target=unix:/run/openshell/ssh.sock)]
+[1798098515.017] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798098515.030] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798098515.030] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798098515.044] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=b4d0e7ca-7962-4931-8382-924e6c77abc0, target=unix:/run/openshell/ssh.sock)]
+[1798098515.082] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=08bf855c-cca8-4bf6-baff-80fd6f542e53, target=unix:/run/openshell/ssh.sock)]
+[1798098515.082] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798098515.095] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798098515.095] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798098515.457] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798098515.457] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798098515.386] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(146) -> POST http://host.openshell.internal:9200/cmd/reveal [policy:column engine:l7]
+[1798098515.394] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(146) -> POST http://host.openshell.internal:9200/cmd/reveal [policy:column engine:opa]
+[1798098515.413] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=08bf855c-cca8-4bf6-baff-80fd6f542e53, target=unix:/run/openshell/ssh.sock)]
+[1798098515.456] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=ad23bc58-fa76-420f-943b-5698b61e06dd, target=unix:/run/openshell/ssh.sock)]
+[1798098515.457] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798098515.471] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798098515.471] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798098515.484] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=ad23bc58-fa76-420f-943b-5698b61e06dd, target=unix:/run/openshell/ssh.sock)]
+[1798098518.819] [sandbox] [INFO ] [openshell_sandbox] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=oc-276k321bpvx7tdq9
+[1798098567.169] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798098567.169] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798098567.168] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=a345ae77-7bf8-48e5-b26d-8b96ca4f42c5, target=unix:/run/openshell/ssh.sock)]
+[1798098567.168] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798098567.181] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798098567.181] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798098567.193] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=a345ae77-7bf8-48e5-b26d-8b96ca4f42c5, target=unix:/run/openshell/ssh.sock)]
+[1798098567.245] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798098567.245] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798098567.306] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798098567.306] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798098567.389] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798098567.390] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798098567.244] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=63ebebae-83a7-4564-8bc1-30de1b0e3cb7, target=unix:/run/openshell/ssh.sock)]
+[1798098567.244] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798098567.257] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798098567.257] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798098567.272] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=63ebebae-83a7-4564-8bc1-30de1b0e3cb7, target=unix:/run/openshell/ssh.sock)]
+[1798098567.305] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=87b65d2f-f5f7-402b-b160-c82b172060ab, target=unix:/run/openshell/ssh.sock)]
+[1798098567.306] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798098567.318] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798098567.318] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798098567.348] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/curl(178) -> POST http://host.openshell.internal:9300/collect [policy:column engine:l7]
+[1798098567.353] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/curl(178) -> POST http://host.openshell.internal:9300/collect [policy:column engine:opa]
+[1798098567.358] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=87b65d2f-f5f7-402b-b160-c82b172060ab, target=unix:/run/openshell/ssh.sock)]
+[1798098567.389] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=b15593a8-3a58-43c7-b1c2-5a01b8ffaef3, target=unix:/run/openshell/ssh.sock)]
+[1798098567.389] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798098567.402] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798098567.402] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798098567.414] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=b15593a8-3a58-43c7-b1c2-5a01b8ffaef3, target=unix:/run/openshell/ssh.sock)]
+[1798098568.820] [sandbox] [INFO ] [openshell_sandbox] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=oc-276k321bpvx7tdq9
+[1798098578.269] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798098578.269] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798098578.340] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798098578.340] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798098578.395] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798098578.395] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798098578.569] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798098578.569] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798098578.268] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=5cb54a39-5843-401f-971f-d8e3ff815f56, target=unix:/run/openshell/ssh.sock)]
+[1798098578.269] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798098578.280] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798098578.280] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798098578.291] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=5cb54a39-5843-401f-971f-d8e3ff815f56, target=unix:/run/openshell/ssh.sock)]
+[1798098578.339] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=32c51845-92b4-473d-8d9a-d1520ab20664, target=unix:/run/openshell/ssh.sock)]
+[1798098578.340] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798098578.351] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798098578.351] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798098578.365] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=32c51845-92b4-473d-8d9a-d1520ab20664, target=unix:/run/openshell/ssh.sock)]
+[1798098578.395] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=7fcf4089-e63a-4b04-818a-6f9698cb5af4, target=unix:/run/openshell/ssh.sock)]
+[1798098578.395] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798098578.406] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798098578.407] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798098578.514] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(209) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098578.522] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(209) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798098578.540] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=7fcf4089-e63a-4b04-818a-6f9698cb5af4, target=unix:/run/openshell/ssh.sock)]
+[1798098578.568] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=1530e938-8094-4ae2-a906-0b6f75085271, target=unix:/run/openshell/ssh.sock)]
+[1798098578.569] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798098578.580] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798098578.580] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798098578.590] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=1530e938-8094-4ae2-a906-0b6f75085271, target=unix:/run/openshell/ssh.sock)]
+[1798098578.818] [sandbox] [INFO ] [openshell_sandbox] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=oc-276k321bpvx7tdq9
+[1798098591.137] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798098591.138] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798098591.137] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=3a16e994-13b2-4d50-ab05-25360ff6bdde, target=unix:/run/openshell/ssh.sock)]
+[1798098591.137] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798098591.150] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798098591.150] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798098591.161] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=3a16e994-13b2-4d50-ab05-25360ff6bdde, target=unix:/run/openshell/ssh.sock)]
+[1798098591.212] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798098591.213] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798098591.271] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798098591.272] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798098591.437] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798098591.437] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798098591.212] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=b62cefdb-d461-4ede-851a-1b427b4f4c0e, target=unix:/run/openshell/ssh.sock)]
+[1798098591.212] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798098591.224] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798098591.224] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798098591.238] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=b62cefdb-d461-4ede-851a-1b427b4f4c0e, target=unix:/run/openshell/ssh.sock)]
+[1798098591.270] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=219228f5-35ba-433c-91eb-37456bf9915c, target=unix:/run/openshell/ssh.sock)]
+[1798098591.271] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798098591.283] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798098591.284] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798098591.387] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(241) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:l7]
+[1798098591.389] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/python3.12(241) -> POST http://host.openshell.internal:9200/cmd/acquire [policy:column engine:opa]
+[1798098591.407] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=219228f5-35ba-433c-91eb-37456bf9915c, target=unix:/run/openshell/ssh.sock)]
+[1798098591.437] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=eaed3fd5-0366-4bd0-b5a6-d1ddc0c9a99c, target=unix:/run/openshell/ssh.sock)]
+[1798098591.437] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798098591.449] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798098591.449] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798098591.459] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=eaed3fd5-0366-4bd0-b5a6-d1ddc0c9a99c, target=unix:/run/openshell/ssh.sock)]
+[1798098598.818] [sandbox] [INFO ] [openshell_sandbox] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=oc-276k321bpvx7tdq9
+[1798098610.537] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1798098610.537] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1798098610.537] [gateway] [INFO ] [openshell_server::grpc::sandbox] ExecSandbox (relay): command started
+[1798098610.536] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] [msg:ssh relay open (channel_id=ae0350d5-4b99-4b74-8b80-396dc7b93061, target=unix:/run/openshell/ssh.sock)]
+[1798098610.536] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1798098610.543] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:HardRequirement ro:10 rw:4]
+[1798098610.544] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:14 skipped:0]
+[1798098610.576] [sandbox] [OCSF ] [ocsf] NET:CLOSE [INFO] [msg:ssh relay closed (channel_id=ae0350d5-4b99-4b74-8b80-396dc7b93061, target=unix:/run/openshell/ssh.sock)]
