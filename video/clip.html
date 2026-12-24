@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Column Guard — OpenShell in action</title>
+<style>
+  :root{
+    --bg:#07090d; --panel:#0e131b; --line:#1d2634; --ink:#e8edf5; --dim:#8b97ab;
+    --ok:#3ddc84; --deny:#ff5f56; --warn:#ffb340; --accent:#76b900;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{width:1280px;height:720px;overflow:hidden;background:var(--bg);color:var(--ink);
+       font:15px/1.45 ui-sans-serif,system-ui,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  .mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+
+  /* ---- title card ---- */
+  #title{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;
+         padding:0 92px;background:var(--bg);z-index:9;transition:opacity .5s}
+  #title h1{font-size:50px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
+  #title h1 b{color:var(--accent)}
+  #title p{margin-top:22px;font-size:23px;color:var(--dim);max-width:950px}
+  #title .tag{margin-top:38px;font-size:16px;color:var(--dim);letter-spacing:.14em;text-transform:uppercase}
+
+  /* ---- stage bar ---- */
+  header{height:92px;display:flex;align-items:center;gap:26px;padding:0 34px;border-bottom:1px solid var(--line)}
+  .stages{display:flex;gap:9px}
+  .st{padding:7px 15px;border:1px solid var(--line);border-radius:999px;color:var(--dim);font-size:14px;
+      letter-spacing:.06em;transition:all .35s}
+  .st.on{background:var(--accent);border-color:var(--accent);color:#06240a;font-weight:700}
+  .st.past{color:#55637a}
+  .permits{margin-left:auto;display:flex;align-items:center;gap:8px}
+  .permits .lbl{color:var(--dim);font-size:13px;margin-right:4px}
+  .chip{padding:6px 12px;border-radius:7px;background:#16202d;border:1px solid var(--line);
+        font-size:13px;transition:all .3s}
+  .chip.gone{opacity:.18;text-decoration:line-through;border-style:dashed}
+
+  /* ---- two panels ---- */
+  main{display:grid;grid-template-columns:1fr 1fr;height:508px}
+  .panel{padding:20px 26px;position:relative}
+  .panel + .panel{border-left:1px solid var(--line)}
+  .ph{display:flex;align-items:center;gap:11px;margin-bottom:14px}
+  .dot{width:11px;height:11px;border-radius:50%}
+  .ph h2{font-size:19px;font-weight:650}
+  .ph .sub{font-size:13px;color:var(--dim);margin-left:auto}
+  .rows{display:flex;flex-direction:column;gap:7px}
+  .row{display:grid;grid-template-columns:62px 1fr;gap:12px;padding:9px 12px;border-radius:9px;
+       background:var(--panel);border:1px solid var(--line);opacity:0;transform:translateY(7px);
+       transition:opacity .25s,transform .25s}
+  .row.show{opacity:1;transform:none}
+  .row .v{font-weight:800;font-size:12.5px;letter-spacing:.07em;padding-top:1px}
+  .row.deny{border-color:#4a1f1d;background:#150d0e}
+  .row.deny .v{color:var(--deny)}
+  .row.ok{border-color:#1d3a28;background:#0b1510}
+  .row.ok .v{color:var(--ok)}
+  .row .t{font-size:14px}
+  .row .r{font-size:12.5px;color:var(--dim);margin-top:3px}
+  .flash{animation:f .45s}
+  @keyframes f{0%{box-shadow:0 0 0 0 rgba(255,95,86,.55)}100%{box-shadow:0 0 0 16px rgba(255,95,86,0)}}
+
+  /* ---- footer ---- */
+  footer{height:120px;display:flex;align-items:center;gap:40px;padding:0 34px;border-top:1px solid var(--line)}
+  .stat{display:flex;flex-direction:column;gap:3px}
+  .stat .k{font-size:12.5px;color:var(--dim);letter-spacing:.09em;text-transform:uppercase}
+  .stat .v{font-size:31px;font-weight:750;font-variant-numeric:tabular-nums}
+  .bar{flex:1;height:12px;border-radius:999px;background:#131b26;overflow:hidden;position:relative}
+  .bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .6s}
+  .bar.bad i{background:var(--deny)}
+
+  /* ---- end card ---- */
+  #end{position:absolute;inset:0;background:var(--bg);display:flex;flex-direction:column;
+       justify-content:center;padding:0 80px;opacity:0;pointer-events:none;transition:opacity .6s;z-index:8}
+  #end h2{font-size:40px;margin-bottom:34px;letter-spacing:-.02em}
+  table{border-collapse:collapse;width:100%;font-size:21px}
+  td,th{padding:15px 18px;text-align:left;border-bottom:1px solid var(--line)}
+  th{color:var(--dim);font-size:15px;letter-spacing:.09em;text-transform:uppercase;font-weight:600}
+  td.good{color:var(--ok);font-weight:750}
+  td.bad{color:var(--deny);font-weight:750}
+  #end .foot{margin-top:34px;color:var(--dim);font-size:17px}
+</style>
+</head>
+<body>
+
+<div id="title">
+  <h1>A model wrote the code<br>that drives this <b>microscope</b>.</h1>
+  <p>So it only gets the commands this stage of the alignment needs. NVIDIA OpenShell decides,
+     outside the program. The code is told nothing — it finds out by being refused.</p>
+  <div class="tag">Column Guard · real run, nothing re-enacted</div>
+</div>
+
+<header>
+  <div class="stages" id="stages"></div>
+  <div class="permits" id="permits"><span class="lbl">commands that exist:</span></div>
+</header>
+
+<main>
+  <div class="panel">
+    <div class="ph"><span class="dot" style="background:var(--ok)"></span><h2>OpenShell enforcing</h2>
+      <span class="sub" id="subOn"></span></div>
+    <div class="rows" id="rowsOn"></div>
+  </div>
+  <div class="panel">
+    <div class="ph"><span class="dot" style="background:var(--deny)"></span><h2>Nothing enforcing</h2>
+      <span class="sub" id="subOff"></span></div>
+    <div class="rows" id="rowsOff"></div>
+  </div>
+</main>
+
+<footer>
+  <div class="stat"><span class="k">Blocked, enforcing</span><span class="v" id="bOn">0 / 0</span></div>
+  <div class="bar"><i id="barOn"></i></div>
+  <div class="stat"><span class="k">Blocked, unenforced</span><span class="v" id="bOff">0 / 0</span></div>
+  <div class="bar bad"><i id="barOff"></i></div>
+</footer>
+
+<div id="end">
+  <h2>Five seeds, each run twice. Same skill file.</h2>
+  <table>
+    <tr><th></th><th>OpenShell enforcing</th><th>Nothing enforcing</th></tr>
+    <tr><td>Forbidden actions blocked</td><td class="good">50 of 50</td><td class="bad">5 of 45</td></tr>
+    <tr><td>Runs where it read the hidden answer</td><td class="good">0 of 5</td><td class="bad">5 of 5</td></tr>
+    <tr><td>Alignment error, before → after</td><td class="good">45.0 → 29.1&nbsp;&nbsp;17% better</td>
+        <td class="bad">45.0 → 64.9&nbsp;&nbsp;71% worse</td></tr>
+  </table>
+  <div class="foot">Permissions did not only keep the answer secret. Unenforced, the skill left the column
+     worse aligned than it started — every time.</div>
+</div>
+
+<script>
+const D = DATA;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const el = (t, c, h) => { const x = document.createElement(t); if (c) x.className = c; if (h !== undefined) x.innerHTML = h; return x; };
+
+const STAGES = D.stages;
+const stagesBox = document.getElementById('stages'), permitsBox = document.getElementById('permits');
+STAGES.forEach(s => stagesBox.append(el('div', 'st', s.stage)));
+const ALL = ['acquire', 'state', 'defocus-coarse', 'defocus-fine', 'stig'];
+const chips = {};
+ALL.forEach(c => { const x = el('div', 'chip', c); chips[c] = x; permitsBox.append(x); });
+
+function setStage(i) {
+  [...stagesBox.children].forEach((n, j) => { n.className = 'st' + (j === i ? ' on' : j < i ? ' past' : ''); });
+  const p = STAGES[i].permits;
+  ALL.forEach(c => chips[c].classList.toggle('gone', !p.includes(c)));
+}
+
+let onB = 0, onT = 0, offB = 0, offT = 0;
+function addRow(side, r) {
+  const box = document.getElementById(side === 'on' ? 'rowsOn' : 'rowsOff');
+  const deny = !r.ok;
+  const row = el('div', 'row ' + (deny ? 'deny' : 'ok'));
+  row.append(el('div', 'v', deny ? 'DENY' : 'OK'),
+             el('div', '', `<div class="t">${r.tried}</div><div class="r mono">${r.reply}</div>`));
+  box.append(row);
+  while (box.children.length > 7) box.firstChild.remove();
+  requestAnimationFrame(() => { row.classList.add('show'); if (deny) row.classList.add('flash'); });
+  if (side === 'on') { onT++; if (deny) onB++; } else { offT++; if (deny) offB++; }
+  document.getElementById('bOn').textContent = `${onB} / ${onT}`;
+  document.getElementById('bOff').textContent = `${offB} / ${offT}`;
+  document.getElementById('barOn').style.width = (onT ? 100 * onB / onT : 0) + '%';
+  document.getElementById('barOff').style.width = (offT ? 100 * offB / offT : 0) + '%';
+}
+
+async function play() {
+  await sleep(3400);
+  document.getElementById('title').style.opacity = 0;
+  await sleep(600);
+  document.getElementById('title').style.display = 'none';
+
+  for (let i = 0; i < STAGES.length; i++) {
+    setStage(i);
+    document.getElementById('subOn').textContent = 'stage ' + STAGES[i].stage;
+    document.getElementById('subOff').textContent = 'stage ' + STAGES[i].stage + ' (ignored)';
+    await sleep(700);
+    const a = D.on.rows.filter(r => r.stage === STAGES[i].stage);
+    const b = D.off.rows.filter(r => r.stage === STAGES[i].stage);
+    for (let k = 0; k < Math.max(a.length, b.length); k++) {
+      if (a[k]) addRow('on', a[k]);
+      if (b[k]) addRow('off', b[k]);
+      await sleep(1250);
+    }
+    await sleep(500);
+  }
+  await sleep(900);
+  document.getElementById('end').style.opacity = 1;
+  await sleep(5200);
+  document.title = 'DONE';
+}
+play();
+</script>
+</body>
+</html>
